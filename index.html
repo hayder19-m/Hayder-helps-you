@@ -180,6 +180,7 @@ details.syntax code{
   border-radius:5px; padding:1px 6px; direction:ltr; unicode-bidi:isolate;
 }
 
+#eqView{display:flex; flex-direction:column; gap:18px}
 #result{display:flex; flex-direction:column; gap:18px; transition:opacity .15s}
 #result.stale{opacity:.45}
 
@@ -319,6 +320,200 @@ footer{
   .btn{padding:0 16px}
   .brand-text span{display:none}
 }
+
+/* Touch responsiveness */
+.btn,.btn-sm,.key,.tog,.mode-tab,.sb-tbtn,.sb-part,.sb-zbtn,.sb-cat,.chip{touch-action:manipulation}
+
+/* Mode Switcher Tabs */
+.mode-tabs{
+  display:flex; gap:8px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:5px; box-shadow:var(--shadow);
+}
+.mode-tab{
+  flex:1; border:0; background:transparent; color:var(--ink-2);
+  padding:10px 14px; border-radius:9px; font-size:14.5px; font-weight:700;
+  cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;
+  transition:all .15s;
+}
+.mode-tab:hover{color:var(--ink); background:var(--surface-2)}
+.mode-tab[aria-selected="true"]{
+  background:var(--accent); color:var(--accent-on);
+  box-shadow:0 2px 8px rgba(37,99,235,.25);
+}
+.mode-tab svg{flex-shrink:0}
+
+/* Sandbox Layout */
+#sandboxView{display:flex; flex-direction:column; gap:14px}
+.sb-toolbar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:8px; padding:10px 12px; background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); box-shadow:var(--shadow);
+}
+.sb-grp{
+  display:flex; flex-wrap:wrap; align-items:center; gap:5px;
+  padding:2px; background:var(--bg); border:1px solid var(--line); border-radius:9px;
+}
+.sb-tbtn{
+  border:0; background:transparent; color:var(--ink-2);
+  padding:6px 10px; border-radius:7px; font-size:12.5px; font-weight:600;
+  cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+  transition:all .12s; white-space:nowrap;
+}
+.sb-tbtn:hover{color:var(--ink); background:var(--surface)}
+.sb-tbtn[aria-pressed="true"], .sb-tbtn.active{
+  background:var(--accent); color:var(--accent-on);
+  box-shadow:0 1px 4px rgba(37,99,235,.25);
+}
+.sb-tbtn.run-on{background:var(--hi); color:var(--hi-on)}
+.sb-tbtn.danger:hover{background:var(--err-bg); color:var(--err)}
+.sb-tbtn.extract{
+  background:linear-gradient(135deg, var(--accent), #0ea5e9); color:#fff;
+  padding:6px 12px; border-radius:8px;
+}
+.sb-tbtn.extract:hover{opacity:.92}
+
+/* Palette */
+.sb-palette-panel{
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:10px 12px; box-shadow:var(--shadow);
+  display:flex; flex-direction:column; gap:10px;
+}
+.sb-cats{display:flex; flex-wrap:wrap; gap:6px; border-bottom:1px solid var(--line); padding-bottom:8px}
+.sb-cat{
+  border:1px solid transparent; background:transparent; color:var(--ink-2);
+  padding:5px 11px; border-radius:8px; font-size:13px; font-weight:600;
+  cursor:pointer; transition:all .12s;
+}
+.sb-cat:hover{color:var(--ink); background:var(--surface-2)}
+.sb-cat[aria-selected="true"]{
+  background:var(--accent-soft); color:var(--accent); border-color:color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.sb-parts{display:flex; flex-wrap:wrap; gap:7px}
+.sb-part{
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink);
+  padding:6px 11px; border-radius:9px; font-size:12.5px; font-weight:600;
+  cursor:pointer; display:inline-flex; align-items:center; gap:6px;
+  transition:all .12s;
+}
+.sb-part:hover{border-color:var(--accent); color:var(--accent); background:var(--surface); transform:translateY(-1px)}
+.sb-part.placing{
+  border-color:var(--accent); background:var(--accent); color:var(--accent-on);
+  box-shadow:0 2px 8px rgba(37,99,235,.28);
+}
+.sb-part .pbadge{
+  font-family:var(--font-mono); font-size:10.5px; padding:1px 5px;
+  border-radius:5px; background:var(--bg); color:var(--ink-2); border:1px solid var(--line);
+}
+.sb-part.placing .pbadge{background:rgba(255,255,255,.2); color:#fff; border-color:transparent}
+
+/* Inspector & Status Strip */
+.sb-inspector{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  padding:8px 12px; background:var(--surface-2); border:1px solid var(--line);
+  border-radius:10px; font-size:13px;
+}
+.sb-insp-left{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.sb-insp-right{display:flex; flex-wrap:wrap; align-items:center; gap:6px}
+.sb-inp{
+  padding:4px 8px; border:1px solid var(--line); border-radius:7px;
+  background:var(--surface); color:var(--ink); font-family:var(--font-mono);
+  font-size:13px; width:92px; direction:ltr;
+}
+.sb-status{
+  margin:0; padding:8px 12px; border-radius:9px; font-size:13px; font-weight:500;
+  background:var(--accent-soft); color:var(--ink); display:flex; align-items:center;
+  justify-content:space-between; gap:8px;
+}
+.sb-status.err{background:var(--err-bg); color:var(--err)}
+.sb-status.probe{background:var(--hi-bg); color:var(--hi-text)}
+
+/* Workspace Canvas */
+.sb-stage-wrap{
+  position:relative; border:1.5px solid var(--line); border-radius:var(--radius);
+  background-color:var(--surface);
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--line) 85%, transparent) 1.15px, transparent 1.15px);
+  background-size:16px 16px;
+  overflow:hidden; height:520px; touch-action:none; user-select:none; -webkit-user-select:none;
+  box-shadow:var(--shadow);
+}
+@media (max-width:640px){.sb-stage-wrap{height:430px}}
+.sb-stage-wrap.tool-wire{cursor:crosshair}
+.sb-stage-wrap.tool-delete{cursor:not-allowed}
+.sb-stage-wrap.tool-probe{cursor:help}
+#sbSvg{width:100%; height:100%; display:block; direction:ltr}
+
+.sb-zoom-bar{
+  position:absolute; bottom:10px; left:10px; z-index:5;
+  display:flex; align-items:center; gap:4px; padding:4px;
+  background:color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter:blur(8px); border:1px solid var(--line); border-radius:9px;
+  box-shadow:var(--shadow); direction:ltr;
+}
+.sb-zbtn{
+  border:0; background:transparent; color:var(--ink); min-width:28px; height:26px;
+  border-radius:6px; font-size:13px; font-weight:700; cursor:pointer; padding:0 6px;
+}
+.sb-zbtn:hover{background:var(--surface-2); color:var(--accent)}
+.sb-zval{font-family:var(--font-mono); font-size:11.5px; color:var(--ink-2); min-width:40px; text-align:center}
+
+/* Sandbox SVG Elements */
+.sb-lead{stroke:var(--ink); stroke-width:2; stroke-linecap:round; pointer-events:none}
+.sb-clk-wave{fill:none; stroke:var(--ink); stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
+.sb-clk-wave.on{stroke:var(--hi-text)}
+.sb-const-lbl{font:700 12px var(--font-mono); fill:var(--ink); text-anchor:middle; pointer-events:none}
+.sb-const-lbl.on{fill:var(--hi-text)}
+
+.sb-wire{fill:none; stroke:var(--lo); stroke-width:2.4; stroke-linecap:round; stroke-linejoin:round; pointer-events:none}
+.sb-wire.hi{stroke:var(--hi); stroke-width:3}
+.sb-wire.lo{stroke:#3b82f6; stroke-width:2.4}
+.sb-wire.notrace{stroke:var(--ink-2); stroke-width:2.2}
+.sb-wire.selected{stroke:var(--accent); stroke-width:3.8; filter:drop-shadow(0 0 4px rgba(37,99,235,.45))}
+.sb-wire-hit{fill:none; stroke:transparent; stroke-width:16; cursor:pointer}
+.sb-stage-wrap.tool-delete .sb-wire-hit:hover + .sb-wire{stroke:var(--err); stroke-width:3.8}
+.sb-stage-wrap:not(.tool-delete) .sb-wire-hit:hover + .sb-wire{stroke-width:3.6}
+.sb-wire-preview{fill:none; stroke:var(--accent); stroke-width:2.2; stroke-dasharray:6 4; pointer-events:none}
+.sb-jdot{fill:var(--lo); pointer-events:none}
+.sb-jdot.hi{fill:var(--hi)}
+.sb-jdot.lo{fill:#3b82f6}
+.sb-jdot.notrace{fill:var(--ink-2)}
+
+.sb-node{cursor:grab}
+.sb-node:active{cursor:grabbing}
+.sb-node.selected .sb-sel-ring{stroke:var(--accent); stroke-width:1.8; stroke-dasharray:4 3; fill:color-mix(in srgb, var(--accent) 8%, transparent)}
+.sb-body{fill:var(--surface); stroke:var(--ink); stroke-width:2; stroke-linejoin:round}
+.sb-body.hi-stroke{stroke:var(--hi)}
+.sb-body.dark-disp{fill:#111827}
+.sb-lbl{font:700 12px var(--font-mono); fill:var(--ink); text-anchor:middle; pointer-events:none}
+.sb-sublbl{font:600 9.5px var(--font-mono); fill:var(--ink-2); text-anchor:middle; pointer-events:none}
+.sb-pin-lbl{font:600 9px var(--font-mono); fill:var(--ink-2); pointer-events:none}
+.sb-pin-dot{fill:var(--surface); stroke:var(--ink); stroke-width:1.8; transition:r .1s, fill .1s}
+.sb-pin-dot.hi{fill:var(--hi); stroke:var(--hi)}
+.sb-pin-dot.lo{fill:#3b82f6; stroke:#3b82f6}
+.sb-pin-dot.active-src{fill:var(--accent); stroke:var(--accent); r:6}
+.sb-pin-hit{fill:transparent; cursor:crosshair}
+.sb-pin-hit:hover + .sb-pin-dot{stroke:var(--accent); stroke-width:2.6}
+
+.sb-sw-box{fill:var(--surface-2); stroke:var(--ink); stroke-width:2; rx:7; cursor:pointer}
+.sb-sw-box.on{fill:var(--hi-bg); stroke:var(--hi)}
+.sb-sw-val{font:700 18px var(--font-mono); fill:var(--ink); text-anchor:middle; pointer-events:none}
+.sb-sw-box.on + .sb-sw-val{fill:var(--hi-text)}
+
+.sb-led-glow{fill:var(--surface-2); stroke:var(--ink); stroke-width:2}
+.sb-led-glow.on{fill:#10b981; stroke:#059669; filter:drop-shadow(0 0 8px rgba(16,185,129,.75))}
+
+.sb-seg{fill:color-mix(in srgb, var(--line) 45%, transparent); transition:fill .08s}
+.sb-seg.on{fill:#ef4444; filter:drop-shadow(0 0 3px rgba(239,68,68,.7))}
+
+/* Waveforms Panel */
+.sb-wave-panel{
+  background:var(--surface); border:1px solid var(--line);
+  border-radius:var(--radius); padding:12px 14px; box-shadow:var(--shadow);
+}
+.sb-wave-panel h3{margin:0 0 8px; font-size:14px; font-weight:700; display:flex; align-items:center; justify-content:space-between}
+.sb-wave-wrap{direction:ltr; overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); padding:8px}
+.sb-wave-wrap svg{display:block}
+
 </style>
 </head>
 <body>
@@ -362,6 +557,18 @@ footer{
 </nav>
 
 <main class="app">
+  <div class="mode-tabs" role="tablist" aria-label="Studio Mode">
+    <button type="button" class="mode-tab" id="tabEq" role="tab" aria-selected="true" aria-controls="eqView">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="17" r="2"/></svg>
+      <span id="tTabEq">محلل المعادلات</span>
+    </button>
+    <button type="button" class="mode-tab" id="tabSb" role="tab" aria-selected="false" aria-controls="sandboxView">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a2 2 0 0 1 2 2V14"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M9 17.5h5"/></svg>
+      <span id="tTabSb">المحاكي الحر (Sandbox)</span>
+    </button>
+  </div>
+
+  <div id="eqView">
   <p class="hero-sub" id="tLede"></p>
 
   <section class="panel" aria-label="Input">
@@ -407,6 +614,7 @@ footer{
           <button type="button" class="btn-sm" id="resetBtn"></button>
           <button type="button" class="btn-sm" id="dlSvg"></button>
           <button type="button" class="btn-sm" id="dlPng"></button>
+          <button type="button" class="btn-sm" id="openInSbBtn"></button>
         </div>
       </div>
       <div class="eqcap" id="eqcap"></div>
@@ -441,6 +649,127 @@ footer{
       <div id="kmapBox"></div>
     </section>
   </div>
+  </div>
+
+  <div id="sandboxView" hidden>
+    <div class="sb-toolbar">
+      <div class="sb-grp" role="group" aria-label="Cursor Tools">
+        <button type="button" class="sb-tbtn active" data-sbtool="arrow" id="sbToolArrow">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4l7 16 2.5-6.5L20 11z"/></svg>
+          <span id="tSbArrow">تحديد</span>
+        </button>
+        <button type="button" class="sb-tbtn" data-sbtool="wire" id="sbToolWire">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="5" r="2.5"/><path d="M7.5 19H12V5h4.5"/></svg>
+          <span id="tSbWire">سلك</span>
+        </button>
+        <button type="button" class="sb-tbtn" data-sbtool="probe" id="sbToolProbe">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 4l6 6-10 10-6 1 1-6z"/><path d="M11 7l6 6"/></svg>
+          <span id="tSbProbe">مسبار</span>
+        </button>
+        <button type="button" class="sb-tbtn danger" data-sbtool="delete" id="sbToolDel">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
+          <span id="tSbDel">حذف</span>
+        </button>
+      </div>
+
+      <div class="sb-grp" role="group" aria-label="Simulation">
+        <button type="button" class="sb-tbtn" id="sbRunBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          <span id="tSbRun">تشغيل</span>
+        </button>
+        <button type="button" class="sb-tbtn" id="sbStepBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><polygon points="5,5 15,12 5,19" fill="currentColor"/><line x1="19" y1="5" x2="19" y2="19"/></svg>
+          <span id="tSbStep">خطوة</span>
+        </button>
+        <button type="button" class="sb-tbtn" id="sbResetBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span id="tSbReset">تصفير</span>
+        </button>
+        <button type="button" class="sb-tbtn active" id="sbTraceBtn" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12h4l3-7 5 14 3-7h5"/></svg>
+          <span id="tSbTrace">تتبع</span>
+        </button>
+        <button type="button" class="sb-tbtn" id="sbWaveBtn" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 16h4V8h5v8h5V8h6"/></svg>
+          <span id="tSbWave">موجات</span>
+        </button>
+      </div>
+
+      <div class="sb-grp" role="group" aria-label="Actions">
+        <button type="button" class="sb-tbtn extract" id="sbExtractBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M9 18l6-6-6-6"/></svg>
+          <span id="tSbExtract">استخراج المعادلة والجدول</span>
+        </button>
+        <button type="button" class="sb-tbtn" id="sbUndoBtn">
+          <span id="tSbUndo">تراجع</span>
+        </button>
+        <button type="button" class="sb-tbtn danger" id="sbClearBtn">
+          <span id="tSbClear">مسح</span>
+        </button>
+        <button type="button" class="sb-tbtn" id="sbPngBtn">
+          <span id="tSbPng">PNG</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="sb-palette-panel">
+      <div class="sb-cats" id="sbCats" role="tablist">
+        <button type="button" class="sb-cat" data-cat="inputs" aria-selected="true" id="tCatInputs">المدخلات والسويتجات</button>
+        <button type="button" class="sb-cat" data-cat="gates" aria-selected="false" id="tCatGates">البوابات المنطقية</button>
+        <button type="button" class="sb-cat" data-cat="outputs" aria-selected="false" id="tCatOutputs">الشاشات واللمبات</button>
+        <button type="button" class="sb-cat" data-cat="msi" aria-selected="false" id="tCatMsi">القلابات والوحدات (FF / MSI)</button>
+        <button type="button" class="sb-cat" data-cat="presets" aria-selected="false" id="tCatPresets">دوائر جاهزة</button>
+      </div>
+      <div class="sb-parts" id="sbParts"></div>
+    </div>
+
+    <div class="sb-inspector" id="sbInspector" hidden>
+      <div class="sb-insp-left">
+        <strong id="sbInspType"></strong>
+        <label id="sbInspLabelWrap" style="display:inline-flex;align-items:center;gap:6px">
+          <span id="tSbLabelTxt">الاسم:</span>
+          <input type="text" id="sbInspLabel" class="sb-inp" maxlength="10">
+        </label>
+        <div id="sbInspPinsWrap" style="display:inline-flex;align-items:center;gap:4px" hidden>
+          <span id="tSbPinsTxt">المداخل:</span>
+          <button type="button" class="btn-ghost sb-pincnt" data-pc="2">2-In</button>
+          <button type="button" class="btn-ghost sb-pincnt" data-pc="3">3-In</button>
+          <button type="button" class="btn-ghost sb-pincnt" data-pc="4">4-In</button>
+        </div>
+      </div>
+      <div class="sb-insp-right">
+        <button type="button" class="btn-sm" id="sbDupBtn"><span id="tSbDup">تكرار</span></button>
+        <button type="button" class="btn-sm" id="sbDelSelBtn" style="color:var(--err)"><span id="tSbDelSel">حذف العنصر</span></button>
+      </div>
+    </div>
+
+    <p class="sb-status" id="sbStatus"></p>
+
+    <div class="sb-stage-wrap" id="sbStageWrap">
+      <svg id="sbSvg" xmlns="http://www.w3.org/2000/svg">
+        <g id="sbViewport">
+          <g id="sbWiresLayer"></g>
+          <g id="sbNodesLayer"></g>
+          <path id="sbWirePreview" class="sb-wire-preview" d="" hidden/>
+        </g>
+      </svg>
+      <div class="sb-zoom-bar">
+        <button type="button" class="sb-zbtn" id="sbZoomOut" title="Zoom Out">−</button>
+        <span class="sb-zval" id="sbZoomVal">100%</span>
+        <button type="button" class="sb-zbtn" id="sbZoomIn" title="Zoom In">+</button>
+        <button type="button" class="sb-zbtn" id="sbZoomFit" title="Fit">⤢</button>
+      </div>
+    </div>
+
+    <div class="sb-wave-panel" id="sbWavePanel" hidden>
+      <h3>
+        <span id="tSbWaveTitle">المخطط الزمني للإشارات (Digital Waveforms)</span>
+        <button type="button" class="btn-ghost" id="sbWaveClear">مسح</button>
+      </h3>
+      <div class="sb-wave-wrap" id="sbWaveBox"></div>
+    </div>
+  </div>
+
 </main>
 
 <footer>
@@ -521,6 +850,53 @@ const I18N = {
       badOrder: "ترتيب الرموز غير صحيح، تحقق من المعادلة.",
       tooMany: n => `المعادلة تحتوي على ${n} متغيرات، والحد الأقصى 6.`
     }
+,
+    tabEq: "محلل المعادلات",
+    tabSb: "المحاكي الحر (Sandbox)",
+    openInSb: "افتح في المحاكي",
+    sb: {
+      arrow: "تحديد", wire: "سلك", probe: "مسبار", del: "حذف",
+      run: "تشغيل", stop: "إيقاف", step: "خطوة", reset: "تصفير",
+      trace: "تتبع", wave: "موجات", extract: "استخراج المعادلة والجدول",
+      undo: "تراجع", clear: "مسح", png: "PNG",
+      catInputs: "المدخلات والسويتجات", catGates: "البوابات المنطقية",
+      catOutputs: "الشاشات واللمبات", catMsi: "القلابات والوحدات (FF / MSI)",
+      catPresets: "دوائر جاهزة",
+      labelTxt: "الاسم:", pinsTxt: "المداخل:", dup: "تكرار", delSel: "حذف العنصر",
+      delWire: "حذف السلك", wireSelected: "سلك محدد",
+      waveTitle: "المخطط الزمني للإشارات (Digital Waveforms)",
+      waveClear: "مسح الموجات",
+      tipDefault: "اسحب العناصر لترتيبها، واضغط على السويتج لتبديل 0/1، أو اضغط/اسحب من أي طرف (دائرة) لتوصيل سلك.",
+      tipPlace: name => `وضع الإضافة: اضغط على أي مكان فارغ في اللوحة لوضع «${name}» (أو اضغط تحديد للإلغاء).`,
+      tipWire: "وضع الأسلاك: اضغط أو اسحب من طرف الإخراج إلى طرف الإدخال لتوصيل سلك.",
+      tipWireFrom: lbl => `جارٍ التوصيل من (${lbl}) — اضغط الآن على الطرف الهدف لإكمال السلك.`,
+      tipProbe: "وضع المسبار (Logic Probe): اضغط على أي سلك أو طرف أو عنصر لفحص الإشارة الحالية.",
+      tipDelete: "وضع الحذف: اضغط على أي بوابة أو سلك لحذفه فوراً.",
+      probeMsg: (src, state) => `المسبار [${src}]: ${state}`,
+      sigHi: "1 (HIGH)", sigLo: "0 (LOW)", sigNc: "غير متصل (NC)",
+      errNoOut: "أضف شاشة منطقية (Logic Display) أو لمبة (LED) موصّلة بالدائرة أولاً لاستخراج المعادلة.",
+      errCycle: "الدائرة تحتوي على حلقة تغذية راجعة (Feedback)، لذلك لا يمكن تحويلها لمعادلة توافقية بسيطة.",
+      errSeq: "هذه الدائرة تتابعية (تحتوي على Flip-Flop أو وحدة مركّبة)، واستخراج المعادلة يعمل للدوائر التوافقية بالبوابات الأساسية.",
+      errUnconn: "بعض مداخل البوابات غير موصّلة بأسلاك؛ وصّل جميع المداخل أولاً.",
+      errNoInput: "الدائرة لا تحتوي على سويتجات إدخال متصلة بالمخرج.",
+      errTooManyVars: n => `الدائرة تحتوي على ${n} سويتجات متصلة، والحد الأقصى لمحلل المعادلات 6 متغيرات.`,
+      extractedOk: eq => `تم استخراج المعادلة: ${eq}`,
+      parts: {
+        SW:"سويتج (0/1)", CLK:"نبض ساعة (Pulser)", HEX_IN:"مفتاح Hex (0-F)", HIGH:"ثابت +V (1)", LOW:"أرضي GND (0)",
+        AND:"AND", OR:"OR", NOT:"NOT (عاكس)", NAND:"NAND", NOR:"NOR", XOR:"XOR", XNOR:"XNOR", BUF:"Buffer",
+        DISP:"شاشة (0/1)", LED:"لمبة LED", HEX_OUT:"شاشة Hex (0-F)", SEG7:"شاشة 7-Seg",
+        SR_FF:"SR Flip-Flop", D_FF:"D Flip-Flop", JK_FF:"JK Flip-Flop",
+        HA:"Half Adder", FA:"Full Adder", MUX2:"MUX 2:1", MUX4:"MUX 4:1", DEC24:"Decoder 2→4"
+      },
+      presets: {
+        ha: "نصف جامع (Half Adder)",
+        xor_nand: "XOR ببوابات NAND فقط",
+        fa: "جامع كامل (Full Adder)",
+        hex_demo: "مفتاح Hex مع شاشة Hex",
+        counter3: "عدّاد ثنائي 3-بت (JK FF)",
+        shift3: "مسجّل إزاحة 3-بت (D FF)"
+      }
+    }
   },
   ku: {
     dir: "rtl",
@@ -582,6 +958,53 @@ const I18N = {
       extraClose: "کەوانە نەدروستن: کەوانەکێ گرتنێ یێ زێدە هەیە.",
       badOrder: "ڕێزکرنا نیشانان نەدروستە، هاوکێشێ بپشکنە.",
       tooMany: n => `هاوکێشە ${n} گوهۆڕکان ب خۆ ڤە دگریت، زۆرترین هەژمار 6 نە.`
+    }
+,
+    tabEq: "شیکارکرێ هاوکێشان",
+    tabSb: "تاقیگەها بازنان (Sandbox)",
+    openInSb: "د تاقیگەهێ دا ڤەکە",
+    sb: {
+      arrow: "دەستنیشانکرن", wire: "وایەر", probe: "پشکنەر", del: "ژێبرن",
+      run: "کارپێکرن", stop: "ڕاوستاندن", step: "پێنگاڤ", reset: "سفرکرن",
+      trace: "دویڤچوون", wave: "پێل", extract: "دەرئینانا هاوکێشێ و خشتەی",
+      undo: "زڤڕین", clear: "پاقژکرن", png: "PNG",
+      catInputs: "تێکەر و سویچ", catGates: "دەرگەهێن لۆجیکی",
+      catOutputs: "شاشە و گلوپ", catMsi: "فلیپ-فلۆپ و یەکە (FF / MSI)",
+      catPresets: "بازنێن بەرهەڤ",
+      labelTxt: "ناڤ:", pinsTxt: "تێکەر:", dup: "دووبارەکرن", delSel: "ژێبرنا ئامرازی",
+      delWire: "ژێبرنا وایەری", wireSelected: "وایەرێ دەستنیشانکری",
+      waveTitle: "نەخشێ دەمێ ئیشارەتان (Digital Waveforms)",
+      waveClear: "پاقژکرن",
+      tipDefault: "ئامرازان ڕابکێشە، کلیک ل سەر سویچی بکە بۆ گوهۆڕینا 0/1، یان کلیک/ڕاکێشان ل سەر خاڵێن گرێدانێ بکە بۆ کێشانا وایەری.",
+      tipPlace: name => `بۆ دانانێ: کلیک ل سەر جهەکێ ڤالا ل سەر تەختەی بکە دا «${name}» دابنێی.`,
+      tipWire: "کێشانا وایەری: کلیک یان ڕاکێشان ژ دەرکەری (Output) بۆ تێکەری (Input) بکە.",
+      tipWireFrom: lbl => `گرێدان ژ (${lbl}) — نوکە کلیک ل سەر خاڵا دوویێ بکە.`,
+      tipProbe: "پشکنەر (Logic Probe): کلیک ل سەر هەر وایەرەکێ یان ئامرازەکێ بکە دا ئیشارەتا وێ ببینی.",
+      tipDelete: "ژێبرن: کلیک ل سەر هەر دەرگەهەکێ یان وایەرەکێ بکە دا ژێ ببەی.",
+      probeMsg: (src, state) => `پشکنەر [${src}]: ${state}`,
+      sigHi: "1 (HIGH)", sigLo: "0 (LOW)", sigNc: "گرێدایی نینە (NC)",
+      errNoOut: "شاشەکا لۆجیکی (Logic Display) یان گلوپەکا LED گرێدایی زێدە بکە دا هاوکێشە بهێتە دەرئینان.",
+      errCycle: "بازنە خۆلەکا ڤەگەڕ (Feedback) تێدایە، ناهێتە گوهۆڕین بۆ هاوکێشەکا سادە.",
+      errSeq: "ئەڤ بازنە Flip-Flop یان یەکەکا ئالۆز تێدایە؛ دەرئینانا هاوکێشێ بتنێ بۆ دەرگەهێن سەرەکی یە.",
+      errUnconn: "هندەک تێکەرێن دەرگەهان گرێدایی نینن؛ هەمیان ب وایەران گرێبدە.",
+      errNoInput: "چ سویچێن تێکەری ب دەرکەری ڤە گرێدایی نینن.",
+      errTooManyVars: n => `بازنە ${n} سویچێن گرێدایی تێدایە، زۆرترین هەژمار بۆ شیکارکرنێ 6 گوهۆڕکن.`,
+      extractedOk: eq => `هاوکێشە هاتە دەرئینان: ${eq}`,
+      parts: {
+        SW:"سویچ (0/1)", CLK:"دەمژمێر (Pulser)", HEX_IN:"کلیلێ Hex (0-F)", HIGH:"جێگیر +V (1)", LOW:"زەڤی GND (0)",
+        AND:"AND", OR:"OR", NOT:"NOT (ڤەگێڕ)", NAND:"NAND", NOR:"NOR", XOR:"XOR", XNOR:"XNOR", BUF:"Buffer",
+        DISP:"شاشە (0/1)", LED:"گلوپا LED", HEX_OUT:"شاشا Hex (0-F)", SEG7:"شاشا 7-Seg",
+        SR_FF:"SR Flip-Flop", D_FF:"D Flip-Flop", JK_FF:"JK Flip-Flop",
+        HA:"Half Adder", FA:"Full Adder", MUX2:"MUX 2:1", MUX4:"MUX 4:1", DEC24:"Decoder 2→4"
+      },
+      presets: {
+        ha: "نیڤ کۆمکەر (Half Adder)",
+        xor_nand: "XOR بتنێ ب دەرگەهێن NAND",
+        fa: "کۆمکەرێ تەمام (Full Adder)",
+        hex_demo: "کلیلێ Hex دگەل شاشا Hex",
+        counter3: "هەژمێرەرێ 3-بیت (JK FF)",
+        shift3: "تۆمارکەرێ ڤەگوهەستنێ 3-بیت (D FF)"
+      }
     }
   },
   en: {
@@ -645,6 +1068,53 @@ const I18N = {
       badOrder: "Invalid syntax order. Please check your expression.",
       tooMany: n => `Expression has ${n} variables; maximum supported is 6.`
     }
+,
+    tabEq: "Equation Solver",
+    tabSb: "Circuit Sandbox",
+    openInSb: "Open in Sandbox",
+    sb: {
+      arrow: "Select", wire: "Wire", probe: "Probe", del: "Delete",
+      run: "Run", stop: "Stop", step: "Step", reset: "Reset",
+      trace: "Trace", wave: "Waveforms", extract: "Extract Eq & Table",
+      undo: "Undo", clear: "Clear", png: "PNG",
+      catInputs: "Switches & Sources", catGates: "Logic Gates",
+      catOutputs: "Displays & LEDs", catMsi: "Flip-Flops & MSI",
+      catPresets: "Example Circuits",
+      labelTxt: "Label:", pinsTxt: "Inputs:", dup: "Duplicate", delSel: "Delete Part",
+      delWire: "Delete Wire", wireSelected: "Selected Wire",
+      waveTitle: "Digital Waveforms (Timing Diagram)",
+      waveClear: "Clear",
+      tipDefault: "Drag parts on the grid, click Switches to toggle 0/1, or click/drag between pin circles to wire.",
+      tipPlace: name => `Place Mode: click anywhere on the canvas to drop "${name}" (or click Select to cancel).`,
+      tipWire: "Wire Tool: click or drag from an output pin to an input pin to connect a SmartWire.",
+      tipWireFrom: lbl => `Wiring from (${lbl}) — click the destination pin to finish.`,
+      tipProbe: "Logic Probe: click any wire, pin, or device to inspect its live logic state.",
+      tipDelete: "Delete Tool: click any device or wire to remove it.",
+      probeMsg: (src, state) => `Probe [${src}]: ${state}`,
+      sigHi: "1 (HIGH)", sigLo: "0 (LOW)", sigNc: "Unconnected (NC)",
+      errNoOut: "Add a connected Logic Display or LED first to extract its Boolean equation.",
+      errCycle: "Feedback loop detected — sequential loops cannot be converted to a static Boolean equation.",
+      errSeq: "Circuit contains Flip-Flops or MSI blocks; equation extraction works on combinational gate circuits.",
+      errUnconn: "Some gate input pins are unconnected; wire all inputs before extracting.",
+      errNoInput: "No input switches are connected to the output display.",
+      errTooManyVars: n => `Circuit uses ${n} connected switches; Equation Solver supports up to 6 variables.`,
+      extractedOk: eq => `Extracted: ${eq}`,
+      parts: {
+        SW:"Logic Switch", CLK:"Pulser (Clock)", HEX_IN:"Hex Key (0-F)", HIGH:"+V (1)", LOW:"GND (0)",
+        AND:"AND", OR:"OR", NOT:"Inverter (NOT)", NAND:"NAND", NOR:"NOR", XOR:"XOR", XNOR:"XNOR", BUF:"Buffer",
+        DISP:"Logic Display", LED:"LED Lamp", HEX_OUT:"Hex Display", SEG7:"7-Seg LED",
+        SR_FF:"SR Flip-Flop", D_FF:"D Flip-Flop", JK_FF:"JK Flip-Flop",
+        HA:"Half Adder", FA:"Full Adder", MUX2:"MUX 2:1", MUX4:"MUX 4:1", DEC24:"Decoder 2→4"
+      },
+      presets: {
+        ha: "Half Adder",
+        xor_nand: "XOR Using NAND Only",
+        fa: "Full Adder",
+        hex_demo: "Hex Key → Hex Display",
+        counter3: "3-Bit Binary Counter (JK FF)",
+        shift3: "3-Bit Shift Register (D FF)"
+      }
+    }
   }
 };
 
@@ -667,7 +1137,7 @@ function tokenize(s){
   let i=0;
   while(i<s.length){
     const ch=s[i];
-    if(/\s/.test(ch)){i++;continue;}
+    if(/[\s\u200B-\u200F\u202A-\u202E\u2066-\u2069\uFEFF]/.test(ch)){i++;continue;}
     if(/[A-Za-z]/.test(ch)){
       let j=i;
       while(j<s.length&&/[A-Za-z]/.test(s[j]))j++;
@@ -1163,6 +1633,10 @@ function renderKMap(m){
     $("tKmapTitle").textContent = t.kmapTitle;
     $("tFollowIg").textContent = t.followIg;
     $("tFooter").textContent = t.footer;
+    $("tTabEq").textContent = t.tabEq;
+    $("tTabSb").textContent = t.tabSb;
+    $("openInSbBtn").textContent = t.openInSb;
+    if(typeof SandboxApp !== "undefined" && SandboxApp.applyLang) SandboxApp.applyLang();
 
     document.querySelectorAll(".lang-btn").forEach(b => {
       b.setAttribute("aria-pressed", b.dataset.lang === currentLang ? "true" : "false");
@@ -1422,6 +1896,1731 @@ function renderKMap(m){
   });
   document.querySelectorAll(".chip").forEach(b=>{
     b.addEventListener("click",()=>{el.eq.value=b.dataset.eq;update();});
+  });
+
+
+// ==================================================================
+// CIRCUITMAKER-INSPIRED DIGITAL SANDBOX ENGINE (Hayder Helps You v8)
+// ==================================================================
+const SandboxApp = (function(){
+  const GRID = 16;
+  const snap = v => Math.round(v / GRID) * GRID;
+  const SVG_NS = "http://www.w3.org/2000/svg";
+  const HEX_SEGS = [
+    0b1111110, 0b0110000, 0b1101101, 0b1111001,
+    0b0110011, 0b1011011, 0b1011111, 0b1110000,
+    0b1111111, 0b1111011, 0b1110111, 0b0011111,
+    0b1001110, 0b0111101, 0b1001111, 0b1000111
+  ];
+
+  const PALETTE_CATS = {
+    inputs:  ["SW", "CLK", "HEX_IN", "HIGH", "LOW"],
+    gates:   ["AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "BUF"],
+    outputs: ["DISP", "LED", "HEX_OUT", "SEG7"],
+    msi:     ["SR_FF", "D_FF", "JK_FF", "HA", "FA", "MUX2", "MUX4", "DEC24"],
+    presets: ["ha", "xor_nand", "fa", "hex_demo", "counter3", "shift3"]
+  };
+  const MULTI_IN_GATES = new Set(["AND", "OR", "NAND", "NOR", "XOR", "XNOR"]);
+  const COMBINATIONAL_TYPES = new Set(["SW", "HIGH", "LOW", "AND", "OR", "NOT", "NAND", "NOR", "XOR", "XNOR", "BUF", "DISP", "LED"]);
+
+  const $ = id => document.getElementById(id);
+  const dom = {
+    view: $("sandboxView"),
+    stageWrap: $("sbStageWrap"),
+    svg: $("sbSvg"),
+    viewport: $("sbViewport"),
+    wiresLayer: $("sbWiresLayer"),
+    nodesLayer: $("sbNodesLayer"),
+    wirePreview: $("sbWirePreview"),
+    cats: $("sbCats"),
+    parts: $("sbParts"),
+    inspector: $("sbInspector"),
+    inspType: $("sbInspType"),
+    inspLabelWrap: $("sbInspLabelWrap"),
+    inspLabel: $("sbInspLabel"),
+    inspPinsWrap: $("sbInspPinsWrap"),
+    status: $("sbStatus"),
+    runBtn: $("sbRunBtn"),
+    stepBtn: $("sbStepBtn"),
+    resetBtn: $("sbResetBtn"),
+    traceBtn: $("sbTraceBtn"),
+    waveBtn: $("sbWaveBtn"),
+    wavePanel: $("sbWavePanel"),
+    waveBox: $("sbWaveBox"),
+    waveClear: $("sbWaveClear"),
+    extractBtn: $("sbExtractBtn"),
+    undoBtn: $("sbUndoBtn"),
+    clearBtn: $("sbClearBtn"),
+    pngBtn: $("sbPngBtn"),
+    dupBtn: $("sbDupBtn"),
+    delSelBtn: $("sbDelSelBtn"),
+    zoomOut: $("sbZoomOut"),
+    zoomIn: $("sbZoomIn"),
+    zoomFit: $("sbZoomFit"),
+    zoomVal: $("sbZoomVal")
+  };
+
+  let nodes = [];
+  let wires = [];
+  let nextId = 1;
+  let tool = "arrow";
+  let activeCat = "inputs";
+  let placingType = null;
+  let selectedId = null;
+  let selectedWireId = null;
+  let wireStart = null;      // { nodeId, pinId, dir, startX, startY, dragged }
+  let traceOn = true;
+  let running = false;
+  let runTimer = null;
+  let waveOn = false;
+  let waveHistory = [];      // [{ t, entries: [{ id, label, val }] }]
+  let waveTick = 0;
+  let undoStack = [];
+  let view = { x: 0, y: 0, z: 1 };
+  let dragState = null;
+  let onExtractCallback = null;
+  let initialized = false;
+
+  function getSpec(node){
+    const t = node.type;
+    const pc = node.inCount || 2;
+    const mkIn = (n, h) => {
+      const arr = [];
+      const pad = n === 1 ? 0 : (h - 20) / (n - 1);
+      for(let i = 0; i < n; i++){
+        const y = n === 1 ? h / 2 : 10 + i * pad;
+        arr.push({ id: "in" + i, dir: "in", x: 0, y, label: "" });
+      }
+      return arr;
+    };
+    if(t === "SW") return { w: 60, h: 44, pins: [{ id: "out", dir: "out", x: 60, y: 22, label: "" }] };
+    if(t === "CLK") return { w: 64, h: 44, pins: [{ id: "out", dir: "out", x: 64, y: 22, label: "CLK" }] };
+    if(t === "HIGH" || t === "LOW") return { w: 50, h: 36, pins: [{ id: "out", dir: "out", x: 50, y: 18, label: "" }] };
+    if(t === "HEX_IN") return {
+      w: 72, h: 88,
+      pins: [
+        { id: "b3", dir: "out", x: 72, y: 16, label: "8" },
+        { id: "b2", dir: "out", x: 72, y: 36, label: "4" },
+        { id: "b1", dir: "out", x: 72, y: 56, label: "2" },
+        { id: "b0", dir: "out", x: 72, y: 76, label: "1" }
+      ]
+    };
+    if(t === "DISP") return { w: 60, h: 44, pins: [{ id: "in0", dir: "in", x: 0, y: 22, label: "" }] };
+    if(t === "LED") return { w: 52, h: 44, pins: [{ id: "in0", dir: "in", x: 0, y: 22, label: "" }] };
+    if(t === "HEX_OUT") return {
+      w: 80, h: 96,
+      pins: [
+        { id: "b3", dir: "in", x: 0, y: 18, label: "8" },
+        { id: "b2", dir: "in", x: 0, y: 38, label: "4" },
+        { id: "b1", dir: "in", x: 0, y: 58, label: "2" },
+        { id: "b0", dir: "in", x: 0, y: 78, label: "1" }
+      ]
+    };
+    if(t === "SEG7") return {
+      w: 88, h: 124,
+      pins: ["a","b","c","d","e","f","g"].map((ch, i) => ({
+        id: ch, dir: "in", x: 0, y: 14 + i * 16, label: ch
+      }))
+    };
+    if(t === "NOT" || t === "BUF"){
+      return {
+        w: 64, h: 40,
+        pins: [
+          { id: "in0", dir: "in", x: 0, y: 20, label: "" },
+          { id: "out", dir: "out", x: 64, y: 20, label: "" }
+        ]
+      };
+    }
+    if(MULTI_IN_GATES.has(t)){
+      const h = pc <= 2 ? 48 : (pc === 3 ? 60 : 72);
+      const w = 78;
+      return {
+        w, h,
+        pins: [...mkIn(pc, h), { id: "out", dir: "out", x: w, y: h / 2, label: "" }]
+      };
+    }
+    if(t === "SR_FF") return {
+      w: 84, h: 72,
+      pins: [
+        { id: "S", dir: "in", x: 0, y: 20, label: "S" },
+        { id: "R", dir: "in", x: 0, y: 52, label: "R" },
+        { id: "Q", dir: "out", x: 84, y: 20, label: "Q" },
+        { id: "Qn", dir: "out", x: 84, y: 52, label: "Q'" }
+      ]
+    };
+    if(t === "D_FF") return {
+      w: 84, h: 72,
+      pins: [
+        { id: "D", dir: "in", x: 0, y: 20, label: "D" },
+        { id: "CLK", dir: "in", x: 0, y: 52, label: "CLK" },
+        { id: "Q", dir: "out", x: 84, y: 20, label: "Q" },
+        { id: "Qn", dir: "out", x: 84, y: 52, label: "Q'" }
+      ]
+    };
+    if(t === "JK_FF") return {
+      w: 86, h: 84,
+      pins: [
+        { id: "J", dir: "in", x: 0, y: 18, label: "J" },
+        { id: "CLK", dir: "in", x: 0, y: 42, label: "CLK" },
+        { id: "K", dir: "in", x: 0, y: 66, label: "K" },
+        { id: "Q", dir: "out", x: 86, y: 24, label: "Q" },
+        { id: "Qn", dir: "out", x: 86, y: 60, label: "Q'" }
+      ]
+    };
+    if(t === "HA") return {
+      w: 90, h: 72,
+      pins: [
+        { id: "A", dir: "in", x: 0, y: 22, label: "A" },
+        { id: "B", dir: "in", x: 0, y: 50, label: "B" },
+        { id: "S", dir: "out", x: 90, y: 22, label: "S" },
+        { id: "C", dir: "out", x: 90, y: 50, label: "C" }
+      ]
+    };
+    if(t === "FA") return {
+      w: 94, h: 84,
+      pins: [
+        { id: "A", dir: "in", x: 0, y: 18, label: "A" },
+        { id: "B", dir: "in", x: 0, y: 42, label: "B" },
+        { id: "Cin", dir: "in", x: 0, y: 66, label: "Cin" },
+        { id: "S", dir: "out", x: 94, y: 24, label: "S" },
+        { id: "Cout", dir: "out", x: 94, y: 60, label: "Cout" }
+      ]
+    };
+    if(t === "MUX2") return {
+      w: 90, h: 84,
+      pins: [
+        { id: "D0", dir: "in", x: 0, y: 18, label: "D0" },
+        { id: "D1", dir: "in", x: 0, y: 42, label: "D1" },
+        { id: "S", dir: "in", x: 0, y: 66, label: "S" },
+        { id: "Y", dir: "out", x: 90, y: 42, label: "Y" }
+      ]
+    };
+    if(t === "MUX4") return {
+      w: 96, h: 124,
+      pins: [
+        { id: "D0", dir: "in", x: 0, y: 14, label: "D0" },
+        { id: "D1", dir: "in", x: 0, y: 34, label: "D1" },
+        { id: "D2", dir: "in", x: 0, y: 54, label: "D2" },
+        { id: "D3", dir: "in", x: 0, y: 74, label: "D3" },
+        { id: "S1", dir: "in", x: 0, y: 96, label: "S1" },
+        { id: "S0", dir: "in", x: 0, y: 112, label: "S0" },
+        { id: "Y", dir: "out", x: 96, y: 62, label: "Y" }
+      ]
+    };
+    if(t === "DEC24") return {
+      w: 96, h: 96,
+      pins: [
+        { id: "A1", dir: "in", x: 0, y: 30, label: "A1" },
+        { id: "A0", dir: "in", x: 0, y: 66, label: "A0" },
+        { id: "Y0", dir: "out", x: 96, y: 18, label: "Y0" },
+        { id: "Y1", dir: "out", x: 96, y: 38, label: "Y1" },
+        { id: "Y2", dir: "out", x: 96, y: 58, label: "Y2" },
+        { id: "Y3", dir: "out", x: 96, y: 78, label: "Y3" }
+      ]
+    };
+    return { w: 72, h: 48, pins: [] };
+  }
+
+  function autoLabel(type){
+    const used = new Set(nodes.map(n => n.label));
+    if(type === "SW"){
+      for(let c = 65; c <= 90; c++){
+        const ch = String.fromCharCode(c);
+        if(!used.has(ch)) return ch;
+      }
+      return "X" + nextId;
+    }
+    if(type === "DISP" || type === "LED"){
+      for(const ch of ["F","Y","Q","Z","S","C"]){
+        if(!used.has(ch)) return ch;
+      }
+      return "F" + nextId;
+    }
+    if(type === "CLK") return "CLK";
+    if(type === "HEX_IN") return "HEX";
+    if(type === "HEX_OUT") return "HEX";
+    if(type === "HIGH") return "+V";
+    if(type === "LOW") return "GND";
+    return "";
+  }
+
+  function pushUndo(){
+    const snapObj = JSON.stringify({ nodes, wires, nextId });
+    undoStack.push(snapObj);
+    if(undoStack.length > 40) undoStack.shift();
+  }
+
+  function undo(){
+    if(!undoStack.length) return;
+    const prev = JSON.parse(undoStack.pop());
+    nodes = prev.nodes;
+    wires = prev.wires;
+    nextId = prev.nextId;
+    selectedId = null;
+    selectedWireId = null;
+    wireStart = null;
+    simulate(false, true);
+    render();
+    updateInspector();
+  }
+
+  function createNode(type, x, y, opts){
+    opts = opts || {};
+    const node = {
+      id: "n" + (nextId++),
+      type,
+      x: snap(x),
+      y: snap(y),
+      label: opts.label !== undefined ? opts.label : autoLabel(type),
+      inCount: opts.inCount || (MULTI_IN_GATES.has(type) ? 2 : undefined),
+      val: opts.val || 0,
+      state: { q: 0, prevClk: null },
+      outs: {},
+      ins: {},
+      inConn: {}
+    };
+    nodes.push(node);
+    return node;
+  }
+
+  function getPinPos(node, pinId){
+    const sp = getSpec(node);
+    const p = sp.pins.find(q => q.id === pinId);
+    if(!p) return null;
+    return { x: node.x + p.x, y: node.y + p.y, dir: p.dir, label: p.label };
+  }
+
+  function addWire(fromNodeId, fromPin, toNodeId, toPin){
+    if(fromNodeId === toNodeId && fromPin === toPin) return false;
+    const n1 = nodes.find(n => n.id === fromNodeId);
+    const n2 = nodes.find(n => n.id === toNodeId);
+    if(!n1 || !n2) return false;
+    const p1 = getSpec(n1).pins.find(p => p.id === fromPin);
+    const p2 = getSpec(n2).pins.find(p => p.id === toPin);
+    if(!p1 || !p2 || p1.dir === p2.dir) return false;
+    let srcN = n1, srcP = fromPin, dstN = n2, dstP = toPin;
+    if(p1.dir === "in"){ srcN = n2; srcP = toPin; dstN = n1; dstP = fromPin; }
+    wires = wires.filter(w => !(w.to === dstN.id && w.toPin === dstP));
+    wires.push({ id: "w" + (nextId++), from: srcN.id, fromPin: srcP, to: dstN.id, toPin: dstP });
+    return true;
+  }
+
+  function deleteNode(id){
+    pushUndo();
+    nodes = nodes.filter(n => n.id !== id);
+    wires = wires.filter(w => w.from !== id && w.to !== id);
+    if(selectedId === id) selectedId = null;
+    if(selectedWireId && !wires.some(w => w.id === selectedWireId)) selectedWireId = null;
+    if(wireStart && wireStart.nodeId === id) wireStart = null;
+    simulate();
+    render();
+    updateInspector();
+  }
+
+  function deleteWire(id){
+    pushUndo();
+    wires = wires.filter(w => w.id !== id);
+    if(selectedWireId === id) selectedWireId = null;
+    simulate();
+    render();
+    updateInspector();
+  }
+
+  // Two-Phase Delta-Cycle Digital Simulator (Zero shoot-through + clean ripple + clean startup!)
+  function simulate(recordWave, initMode){
+    const map = new Map(nodes.map(n => [n.id, n]));
+    nodes.forEach(n => {
+      n.inConn = {};
+      if(!n.outs) n.outs = {};
+      if(!n.ins) n.ins = {};
+      if(!n.state) n.state = { q: 0, prevClk: null };
+    });
+    wires.forEach(w => {
+      const dst = map.get(w.to);
+      if(dst && map.has(w.from)) dst.inConn[w.toPin] = { from: w.from, fromPin: w.fromPin };
+    });
+
+    const readIn = (n, pid) => {
+      const c = n.inConn[pid];
+      if(!c) return 0;
+      const src = map.get(c.from);
+      return src && src.outs[c.fromPin] ? 1 : 0;
+    };
+
+    for(let pass = 0; pass < 32; pass++){
+      // Phase 1: Snapshot ALL inputs before ANY output changes (eliminates FF shoot-through!)
+      for(const n of nodes){
+        const sp = getSpec(n);
+        for(const p of sp.pins){
+          if(p.dir === "in") n.ins[p.id] = readIn(n, p.id);
+        }
+      }
+
+      // Phase 2: Compute all next outputs synchronously from snapshotted inputs
+      const pending = [];
+      for(const n of nodes){
+        const nextOuts = {};
+        const t = n.type;
+        if(t === "SW" || t === "CLK"){
+          nextOuts.out = n.val ? 1 : 0;
+        }else if(t === "HIGH"){
+          nextOuts.out = 1;
+        }else if(t === "LOW"){
+          nextOuts.out = 0;
+        }else if(t === "HEX_IN"){
+          const v = n.val & 15;
+          nextOuts.b3 = (v >> 3) & 1;
+          nextOuts.b2 = (v >> 2) & 1;
+          nextOuts.b1 = (v >> 1) & 1;
+          nextOuts.b0 = v & 1;
+        }else if(t === "NOT"){
+          nextOuts.out = n.ins.in0 ? 0 : 1;
+        }else if(t === "BUF"){
+          nextOuts.out = n.ins.in0 ? 1 : 0;
+        }else if(MULTI_IN_GATES.has(t)){
+          const pc = n.inCount || 2;
+          const vals = [];
+          for(let i = 0; i < pc; i++) vals.push(n.ins["in" + i] ? 1 : 0);
+          let r = 0;
+          if(t === "AND") r = vals.every(v => v === 1) ? 1 : 0;
+          else if(t === "NAND") r = vals.every(v => v === 1) ? 0 : 1;
+          else if(t === "OR") r = vals.some(v => v === 1) ? 1 : 0;
+          else if(t === "NOR") r = vals.some(v => v === 1) ? 0 : 1;
+          else if(t === "XOR") r = vals.reduce((a, b) => a ^ b, 0);
+          else if(t === "XNOR") r = vals.reduce((a, b) => a ^ b, 0) ? 0 : 1;
+          nextOuts.out = r;
+        }else if(t === "SR_FF"){
+          const s = n.ins.S ? 1 : 0, r = n.ins.R ? 1 : 0;
+          if(!initMode){
+            if(s && !r) n.state.q = 1;
+            else if(!s && r) n.state.q = 0;
+            else if(s && r) n.state.q = 0;
+          }
+          nextOuts.Q = n.state.q;
+          nextOuts.Qn = (!initMode && s && r) ? 0 : (n.state.q ? 0 : 1);
+        }else if(t === "D_FF"){
+          const d = n.ins.D ? 1 : 0, clk = n.ins.CLK ? 1 : 0;
+          if(!initMode && n.state.prevClk !== null){
+            if(n.state.prevClk === 0 && clk === 1) n.state.q = d;
+            n.state.prevClk = clk;
+          }
+          nextOuts.Q = n.state.q;
+          nextOuts.Qn = n.state.q ? 0 : 1;
+        }else if(t === "JK_FF"){
+          const j = n.ins.J ? 1 : 0, k = n.ins.K ? 1 : 0, clk = n.ins.CLK ? 1 : 0;
+          if(!initMode && n.state.prevClk !== null){
+            if(n.state.prevClk === 0 && clk === 1){
+              if(j && !k) n.state.q = 1;
+              else if(!j && k) n.state.q = 0;
+              else if(j && k) n.state.q = n.state.q ? 0 : 1;
+            }
+            n.state.prevClk = clk;
+          }
+          nextOuts.Q = n.state.q;
+          nextOuts.Qn = n.state.q ? 0 : 1;
+        }else if(t === "HA"){
+          const a = n.ins.A ? 1 : 0, b = n.ins.B ? 1 : 0;
+          nextOuts.S = a ^ b;
+          nextOuts.C = a & b;
+        }else if(t === "FA"){
+          const a = n.ins.A ? 1 : 0, b = n.ins.B ? 1 : 0, ci = n.ins.Cin ? 1 : 0;
+          const sum = a + b + ci;
+          nextOuts.S = sum & 1;
+          nextOuts.Cout = (sum >> 1) & 1;
+        }else if(t === "MUX2"){
+          nextOuts.Y = n.ins.S ? n.ins.D1 : n.ins.D0;
+        }else if(t === "MUX4"){
+          const sel = ((n.ins.S1 ? 1 : 0) << 1) | (n.ins.S0 ? 1 : 0);
+          nextOuts.Y = n.ins["D" + sel] ? 1 : 0;
+        }else if(t === "DEC24"){
+          const sel = ((n.ins.A1 ? 1 : 0) << 1) | (n.ins.A0 ? 1 : 0);
+          for(let i = 0; i < 4; i++) nextOuts["Y" + i] = (sel === i) ? 1 : 0;
+        }
+        pending.push([n, nextOuts]);
+      }
+
+      let changed = false;
+      for(const [n, nextOuts] of pending){
+        for(const k of Object.keys(nextOuts)){
+          if(n.outs[k] !== nextOuts[k]){
+            n.outs[k] = nextOuts[k];
+            changed = true;
+          }
+        }
+      }
+      if(!changed) break;
+    }
+
+    // Final input refresh & latch settled prevClk for newly created / reset FFs
+    for(const n of nodes){
+      const sp = getSpec(n);
+      for(const p of sp.pins){
+        if(p.dir === "in") n.ins[p.id] = readIn(n, p.id);
+      }
+      if(n.type === "D_FF" || n.type === "JK_FF"){
+        if(initMode || n.state.prevClk === null){
+          n.state.prevClk = n.ins.CLK ? 1 : 0;
+        }
+      }
+    }
+
+    if(recordWave && waveOn){
+      const entries = [];
+      const seenLbl = {};
+      nodes.forEach(n => {
+        if(n.type === "SW" || n.type === "CLK" || n.type === "DISP" || n.type === "LED"){
+          let base = n.label || n.type;
+          seenLbl[base] = (seenLbl[base] || 0) + 1;
+          const lbl = seenLbl[base] > 1 ? `${base}#${seenLbl[base]}` : base;
+          const val = (n.type === "SW" || n.type === "CLK") ? (n.val ? 1 : 0) : (n.ins.in0 ? 1 : 0);
+          entries.push({ id: n.id, label: lbl, val });
+        }
+      });
+      if(entries.length){
+        waveHistory.push({ t: waveTick++, entries });
+        if(waveHistory.length > 26) waveHistory.shift();
+        renderWaveforms();
+      }
+    }
+  }
+
+  function stepClock(){
+    const clks = nodes.filter(n => n.type === "CLK");
+    if(clks.length){
+      clks.forEach(c => { c.val = c.val ? 0 : 1; });
+    }
+    simulate(true, false);
+    render();
+  }
+
+  function toggleRun(){
+    running = !running;
+    if(running){
+      runTimer = setInterval(stepClock, 600);
+    }else{
+      clearInterval(runTimer);
+      runTimer = null;
+    }
+    updateToolbarUI();
+  }
+
+  function resetSim(){
+    if(running) toggleRun();
+    nodes.forEach(n => {
+      if(n.type === "SW" || n.type === "CLK" || n.type === "HEX_IN") n.val = 0;
+      n.state = { q: 0, prevClk: null };
+      n.outs = {};
+    });
+    waveHistory = [];
+    waveTick = 0;
+    simulate(true, true);
+    render();
+    if(waveOn) renderWaveforms();
+  }
+
+  function wirePath(x1, y1, x2, y2){
+    const dx = x2 - x1;
+    if(dx >= 24){
+      const mx = Math.round((x1 + x2) / 2);
+      return `M${x1},${y1} H${mx} V${y2} H${x2}`;
+    }
+    const stub = 18;
+    const midY = Math.abs(y2 - y1) < 28 ? y1 - 36 : Math.round((y1 + y2) / 2);
+    return `M${x1},${y1} H${x1 + stub} V${midY} H${x2 - stub} V${y2} H${x2}`;
+  }
+
+  function seg7SVG(x, y, scale, mask){
+    const segs = [
+      { bit: 6, d: "M6,2 H24 L21,6 H9 Z" },
+      { bit: 5, d: "M25,4 L22,7 V19 L25,21 L27,19 V6 Z" },
+      { bit: 4, d: "M25,23 L22,25 V37 L25,40 L27,38 V25 Z" },
+      { bit: 3, d: "M6,42 H24 L21,38 H9 Z" },
+      { bit: 2, d: "M5,23 L8,25 V37 L5,40 L3,38 V25 Z" },
+      { bit: 1, d: "M5,4 L8,7 V19 L5,21 L3,19 V6 Z" },
+      { bit: 0, d: "M7,22 L10,19 H20 L23,22 L20,25 H10 Z" }
+    ];
+    let out = `<g transform="translate(${x},${y}) scale(${scale})">`;
+    for(const s of segs){
+      const on = (mask >> s.bit) & 1;
+      out += `<path class="sb-seg${on ? " on" : ""}" d="${s.d}"/>`;
+    }
+    return out + "</g>";
+  }
+
+  function renderNodeBody(n, sp){
+    const t = n.type, w = sp.w, h = sp.h;
+    const isHiOut = n.outs && n.outs.out === 1;
+    const stCls = (traceOn && isHiOut) ? " hi-stroke" : "";
+    let g = "";
+
+    if(t === "SW"){
+      const on = n.val ? 1 : 0;
+      g += `<rect class="sb-sw-box${on ? " on" : ""}" x="6" y="4" width="44" height="36" data-action="toggle"/>`;
+      g += `<text class="sb-sw-val" x="28" y="28">${on}</text>`;
+      g += `<line class="sb-lead" x1="50" y1="22" x2="60" y2="22"/>`;
+      if(n.label) g += `<text class="sb-lbl" x="28" y="-5">${escHtml(n.label)}</text>`;
+    }else if(t === "CLK"){
+      const on = n.val ? 1 : 0;
+      g += `<rect class="sb-sw-box${on ? " on" : ""}" x="4" y="4" width="50" height="36" data-action="toggle"/>`;
+      g += `<path class="sb-clk-wave${on ? " on" : ""}" d="M13,28 H19 V16 H27 V28 H35 V16 H43"/>`;
+      g += `<line class="sb-lead" x1="54" y1="22" x2="64" y2="22"/>`;
+      if(n.label) g += `<text class="sb-lbl" x="29" y="-5">${escHtml(n.label)}</text>`;
+    }else if(t === "HIGH" || t === "LOW"){
+      const on = t === "HIGH";
+      g += `<rect class="sb-sw-box${on ? " on" : ""}" x="4" y="3" width="38" height="30" rx="6"/>`;
+      g += `<text class="sb-const-lbl${on ? " on" : ""}" x="23" y="22">${on ? "+V" : "0"}</text>`;
+      g += `<line class="sb-lead" x1="42" y1="18" x2="50" y2="18"/>`;
+    }else if(t === "HEX_IN"){
+      const hex = (n.val & 15).toString(16).toUpperCase();
+      g += `<rect class="sb-sw-box on" x="4" y="4" width="52" height="80" rx="8" data-action="hexstep"/>`;
+      g += `<text class="sb-sw-val" x="30" y="50" style="font-size:24px">${hex}</text>`;
+      g += `<text class="sb-sublbl" x="30" y="74">HEX +1</text>`;
+      if(n.label) g += `<text class="sb-lbl" x="30" y="-5">${escHtml(n.label)}</text>`;
+    }else if(t === "DISP"){
+      const on = n.ins && n.ins.in0 ? 1 : 0;
+      g += `<line class="sb-lead" x1="0" y1="22" x2="10" y2="22"/>`;
+      g += `<rect class="sb-sw-box${on ? " on" : ""}" x="10" y="4" width="44" height="36"/>`;
+      g += `<text class="sb-sw-val" x="32" y="28">${on}</text>`;
+      if(n.label) g += `<text class="sb-lbl" x="32" y="-5">${escHtml(n.label)}</text>`;
+    }else if(t === "LED"){
+      const on = n.ins && n.ins.in0 ? 1 : 0;
+      g += `<line class="sb-lead" x1="0" y1="22" x2="12" y2="22"/>`;
+      g += `<circle class="sb-led-glow${on ? " on" : ""}" cx="30" cy="22" r="16"/>`;
+      g += `<circle cx="25" cy="17" r="4" fill="rgba(255,255,255,.45)" pointer-events="none"/>`;
+      if(n.label) g += `<text class="sb-lbl" x="30" y="-4">${escHtml(n.label)}</text>`;
+    }else if(t === "HEX_OUT"){
+      const v = ((n.ins.b3?1:0)<<3)|((n.ins.b2?1:0)<<2)|((n.ins.b1?1:0)<<1)|(n.ins.b0?1:0);
+      g += `<rect class="sb-body dark-disp" x="18" y="4" width="58" height="88" rx="8"/>`;
+      g += seg7SVG(29, 16, 1.35, HEX_SEGS[v]);
+      if(n.label) g += `<text class="sb-lbl" x="47" y="-5">${escHtml(n.label)}</text>`;
+    }else if(t === "SEG7"){
+      const mask = ((n.ins.a?1:0)<<6)|((n.ins.b?1:0)<<5)|((n.ins.c?1:0)<<4)|((n.ins.d?1:0)<<3)|((n.ins.e?1:0)<<2)|((n.ins.f?1:0)<<1)|(n.ins.g?1:0);
+      g += `<rect class="sb-body dark-disp" x="22" y="4" width="62" height="116" rx="8"/>`;
+      g += seg7SVG(34, 24, 1.5, mask);
+      if(n.label) g += `<text class="sb-lbl" x="53" y="-5">${escHtml(n.label)}</text>`;
+    }else if(t === "NOT" || t === "BUF"){
+      const neg = t === "NOT";
+      g += `<line class="sb-lead" x1="0" y1="20" x2="14" y2="20"/>`;
+      g += `<polygon class="sb-body${stCls}" points="14,6 14,34 46,20"/>`;
+      if(neg){
+        g += `<circle class="sb-body${stCls}" cx="51" cy="20" r="4.5"/>`;
+        g += `<line class="sb-lead" x1="55.5" y1="20" x2="64" y2="20"/>`;
+      }else{
+        g += `<line class="sb-lead" x1="46" y1="20" x2="64" y2="20"/>`;
+      }
+      g += `<text class="sb-sublbl" x="32" y="${h + 11}">${t}</text>`;
+    }else if(MULTI_IN_GATES.has(t)){
+      const isAnd = t === "AND" || t === "NAND";
+      const isXor = t === "XOR" || t === "XNOR";
+      const isNeg = t === "NAND" || t === "NOR" || t === "XNOR";
+      const gx = 12, gw = 50, top = 4, bot = h - 4, cy = h / 2, gh = bot - top;
+      for(const p of sp.pins){
+        if(p.dir === "in"){
+          const lx = isAnd ? gx : (isXor ? gx + 5 : gx + 8);
+          g += `<line class="sb-lead" x1="0" y1="${p.y}" x2="${lx}" y2="${p.y}"/>`;
+        }
+      }
+      let d;
+      if(isAnd){
+        const rx = Math.min(gh / 2, gw / 2);
+        d = `M${gx},${top} H${gx + gw - rx} A${rx},${gh/2} 0 0 1 ${gx + gw - rx},${bot} H${gx} Z`;
+      }else{
+        d = `M${gx},${top} C${gx + gw*0.45},${top} ${gx + gw*0.85},${cy - gh*0.18} ${gx + gw},${cy}` +
+            ` C${gx + gw*0.85},${cy + gh*0.18} ${gx + gw*0.45},${bot} ${gx},${bot}` +
+            ` Q${gx + gw*0.26},${cy} ${gx},${top} Z`;
+      }
+      g += `<path class="sb-body${stCls}" d="${d}"/>`;
+      if(isXor){
+        g += `<path class="gate-arc${(traceOn && isHiOut) ? " on" : ""}" d="M${gx-6},${bot} Q${gx-6+gw*0.26},${cy} ${gx-6},${top}"/>`;
+      }
+      if(isNeg){
+        g += `<circle class="sb-body${stCls}" cx="${gx + gw + 4.5}" cy="${cy}" r="4.5"/>`;
+        g += `<line class="sb-lead" x1="${gx + gw + 9}" y1="${cy}" x2="${w}" y2="${cy}"/>`;
+      }else{
+        g += `<line class="sb-lead" x1="${gx + gw}" y1="${cy}" x2="${w}" y2="${cy}"/>`;
+      }
+      g += `<text class="sb-sublbl" x="${gx + gw/2}" y="${h + 11}">${t}</text>`;
+    }else{
+      const titles = { SR_FF:"SR-FF", D_FF:"D-FF", JK_FF:"JK-FF", HA:"H-ADD", FA:"F-ADD", MUX2:"MUX 2:1", MUX4:"MUX 4:1", DEC24:"DEC 2→4" };
+      g += `<rect class="sb-body" x="10" y="2" width="${w - 20}" height="${h - 4}" rx="7"/>`;
+      g += `<text class="sb-lbl" x="${w / 2}" y="${h / 2 + 4}" style="font-size:11px">${titles[t] || t}</text>`;
+      for(const p of sp.pins){
+        if(p.dir === "in"){
+          g += `<line class="sb-lead" x1="0" y1="${p.y}" x2="10" y2="${p.y}"/>`;
+          if(p.label) g += `<text class="sb-pin-lbl" x="15" y="${p.y + 3}" text-anchor="start">${p.label}</text>`;
+        }else{
+          g += `<line class="sb-lead" x1="${w - 10}" y1="${p.y}" x2="${w}" y2="${p.y}"/>`;
+          if(p.label) g += `<text class="sb-pin-lbl" x="${w - 15}" y="${p.y + 3}" text-anchor="end">${p.label}</text>`;
+        }
+      }
+      if(n.label) g += `<text class="sb-lbl" x="${w / 2}" y="-5">${escHtml(n.label)}</text>`;
+    }
+
+    if(t === "HEX_IN" || t === "HEX_OUT" || t === "SEG7"){
+      for(const p of sp.pins){
+        if(p.dir === "in"){
+          const bx = t === "SEG7" ? 22 : 18;
+          g += `<line class="sb-lead" x1="0" y1="${p.y}" x2="${bx}" y2="${p.y}"/>`;
+          g += `<text class="sb-pin-lbl" x="7" y="${p.y - 4}" text-anchor="start">${p.label}</text>`;
+        }else{
+          g += `<line class="sb-lead" x1="56" y1="${p.y}" x2="${w}" y2="${p.y}"/>`;
+          g += `<text class="sb-pin-lbl" x="65" y="${p.y - 4}" text-anchor="end">${p.label}</text>`;
+        }
+      }
+    }
+    return g;
+  }
+
+  function escHtml(s){
+    return String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" })[c]);
+  }
+
+  function render(){
+    dom.viewport.setAttribute("transform", `translate(${view.x},${view.y}) scale(${view.z})`);
+    dom.zoomVal.textContent = Math.round(view.z * 100) + "%";
+
+    const map = new Map(nodes.map(n => [n.id, n]));
+    let wHtml = "";
+    const outCounts = {};
+    for(const w of wires){
+      const k = w.from + ":" + w.fromPin;
+      outCounts[k] = (outCounts[k] || 0) + 1;
+    }
+    const jDone = new Set();
+    for(const w of wires){
+      const n1 = map.get(w.from), n2 = map.get(w.to);
+      if(!n1 || !n2) continue;
+      const p1 = getPinPos(n1, w.fromPin), p2 = getPinPos(n2, w.toPin);
+      if(!p1 || !p2) continue;
+      const val = n1.outs[w.fromPin] ? 1 : 0;
+      const selCls = w.id === selectedWireId ? " selected" : "";
+      const cls = (traceOn ? (val ? " hi" : " lo") : " notrace") + selCls;
+      const d = wirePath(p1.x, p1.y, p2.x, p2.y);
+      wHtml += `<path class="sb-wire-hit" data-wid="${w.id}" d="${d}"/>`;
+      wHtml += `<path class="sb-wire${cls}" d="${d}"/>`;
+      const k = w.from + ":" + w.fromPin;
+      if(outCounts[k] > 1 && !jDone.has(k)){
+        jDone.add(k);
+        const jCls = traceOn ? (val ? " hi" : " lo") : " notrace";
+        wHtml += `<circle class="sb-jdot${jCls}" cx="${p1.x}" cy="${p1.y}" r="4.2"/>`;
+      }
+    }
+    dom.wiresLayer.innerHTML = wHtml;
+
+    let nHtml = "";
+    for(const n of nodes){
+      const sp = getSpec(n);
+      const sel = n.id === selectedId ? " selected" : "";
+      nHtml += `<g class="sb-node${sel}" data-nid="${n.id}" transform="translate(${n.x},${n.y})">`;
+      nHtml += `<rect class="sb-sel-ring" x="-6" y="-6" width="${sp.w + 12}" height="${sp.h + 12}" rx="10" fill="none" stroke="none"/>`;
+      nHtml += renderNodeBody(n, sp);
+      for(const p of sp.pins){
+        const isSrc = wireStart && wireStart.nodeId === n.id && wireStart.pinId === p.id;
+        let pCls = "";
+        if(isSrc) pCls = " active-src";
+        else if(traceOn){
+          const v = p.dir === "out" ? (n.outs[p.id] ? 1 : 0) : (n.inConn[p.id] ? (n.ins[p.id] ? 1 : 0) : -1);
+          if(v === 1) pCls = " hi";
+          else if(v === 0) pCls = " lo";
+        }
+        nHtml += `<circle class="sb-pin-hit" data-nid="${n.id}" data-pid="${p.id}" data-pdir="${p.dir}" cx="${p.x}" cy="${p.y}" r="13"/>`;
+        nHtml += `<circle class="sb-pin-dot${pCls}" cx="${p.x}" cy="${p.y}" r="${isSrc ? 6 : 4.2}" pointer-events="none"/>`;
+      }
+      nHtml += `</g>`;
+    }
+    dom.nodesLayer.innerHTML = nHtml;
+  }
+
+  function renderWaveforms(){
+    if(!waveHistory.length){
+      dom.waveBox.innerHTML = `<span style="color:var(--ink-2);font-size:12.5px">—</span>`;
+      return;
+    }
+    const channels = [];
+    const seen = new Map();
+    waveHistory.forEach(h => {
+      h.entries.forEach(e => {
+        if(!seen.has(e.id)){
+          const ch = { id: e.id, label: e.label };
+          seen.set(e.id, ch);
+          channels.push(ch);
+        }else{
+          seen.get(e.id).label = e.label;
+        }
+      });
+    });
+    const stepW = 24, rowH = 30, leftW = 64, topP = 10;
+    const cols = Math.max(12, waveHistory.length);
+    const width = leftW + cols * stepW + 16;
+    const height = topP + channels.length * rowH + 10;
+    let svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">`;
+    for(let c = 0; c <= cols; c++){
+      const x = leftW + c * stepW;
+      svg += `<line x1="${x}" y1="${topP}" x2="${x}" y2="${height - 8}" stroke="var(--line)" stroke-opacity=".45" stroke-width="1"/>`;
+    }
+    channels.forEach((ch, row) => {
+      const yBase = topP + row * rowH;
+      const yHi = yBase + 6, yLo = yBase + 22;
+      svg += `<text x="6" y="${yBase + 18}" style="font:600 12px var(--font-mono);fill:var(--ink)">${escHtml(ch.label)}</text>`;
+      svg += `<line x1="${leftW}" y1="${yLo}" x2="${width - 10}" y2="${yLo}" stroke="var(--line)" stroke-dasharray="2 3" stroke-width="1"/>`;
+      let d = "";
+      waveHistory.forEach((h, idx) => {
+        const found = h.entries.find(e => e.id === ch.id);
+        const v = found && found.val ? 1 : 0;
+        const x0 = leftW + idx * stepW, x1 = x0 + stepW;
+        const y = v ? yHi : yLo;
+        d += (idx === 0 ? `M${x0},${y}` : `L${x0},${y}`) + ` H${x1}`;
+      });
+      svg += `<path d="${d}" fill="none" stroke="var(--hi)" stroke-width="2.2" stroke-linejoin="round"/>`;
+    });
+    svg += `</svg>`;
+    dom.waveBox.innerHTML = svg;
+  }
+
+  function setStatus(text, kind){
+    dom.status.textContent = text;
+    dom.status.className = "sb-status" + (kind ? " " + kind : "");
+  }
+
+  function updateStatusDefault(){
+    const s = T().sb;
+    if(placingType) setStatus(s.tipPlace(s.parts[placingType] || placingType));
+    else if(wireStart){
+      const n = nodes.find(x => x.id === wireStart.nodeId);
+      setStatus(s.tipWireFrom((n && n.label) ? n.label : (n ? n.type : "")));
+    }
+    else if(tool === "wire") setStatus(s.tipWire);
+    else if(tool === "probe") setStatus(s.tipProbe);
+    else if(tool === "delete") setStatus(s.tipDelete);
+    else setStatus(s.tipDefault);
+  }
+
+  function updateInspector(){
+    const s = T().sb;
+    if(selectedWireId && !selectedId){
+      const w = wires.find(x => x.id === selectedWireId);
+      if(!w){ selectedWireId = null; dom.inspector.hidden = true; return; }
+      dom.inspector.hidden = false;
+      dom.inspType.textContent = s.wireSelected;
+      dom.inspLabelWrap.hidden = true;
+      dom.inspPinsWrap.hidden = true;
+      dom.dupBtn.hidden = true;
+      $("tSbDelSel").textContent = s.delWire;
+      return;
+    }
+    const n = nodes.find(x => x.id === selectedId);
+    if(!n){ dom.inspector.hidden = true; return; }
+    dom.inspector.hidden = false;
+    dom.inspLabelWrap.hidden = false;
+    dom.dupBtn.hidden = false;
+    $("tSbDelSel").textContent = s.delSel;
+    dom.inspType.textContent = s.parts[n.type] || n.type;
+    dom.inspLabel.value = n.label || "";
+    const isMulti = MULTI_IN_GATES.has(n.type);
+    dom.inspPinsWrap.hidden = !isMulti;
+    if(isMulti){
+      dom.inspPinsWrap.querySelectorAll(".sb-pincnt").forEach(b => {
+        const active = +b.dataset.pc === (n.inCount || 2);
+        b.style.borderColor = active ? "var(--accent)" : "";
+        b.style.color = active ? "var(--accent)" : "";
+      });
+    }
+  }
+
+  function renderPalette(){
+    const s = T().sb;
+    dom.cats.querySelectorAll(".sb-cat").forEach(b => {
+      b.setAttribute("aria-selected", b.dataset.cat === activeCat ? "true" : "false");
+    });
+    const list = PALETTE_CATS[activeCat] || [];
+    if(activeCat === "presets"){
+      dom.parts.innerHTML = list.map(k =>
+        `<button type="button" class="sb-part" data-preset="${k}"><span class="pbadge">CKT</span>${escHtml(s.presets[k])}</button>`
+      ).join("");
+    }else{
+      dom.parts.innerHTML = list.map(type => {
+        const cls = placingType === type ? " placing" : "";
+        return `<button type="button" class="sb-part${cls}" data-place="${type}"><span class="pbadge">${type}</span>${escHtml(s.parts[type] || type)}</button>`;
+      }).join("");
+    }
+  }
+
+  function updateToolbarUI(){
+    const s = T().sb;
+    dom.stageWrap.classList.remove("tool-wire", "tool-delete", "tool-probe");
+    if(tool !== "arrow") dom.stageWrap.classList.add("tool-" + tool);
+    document.querySelectorAll("[data-sbtool]").forEach(b => {
+      b.classList.toggle("active", b.dataset.sbtool === tool && !placingType);
+    });
+    dom.runBtn.classList.toggle("run-on", running);
+    $("tSbRun").textContent = running ? s.stop : s.run;
+    dom.traceBtn.classList.toggle("active", traceOn);
+    dom.traceBtn.setAttribute("aria-pressed", traceOn ? "true" : "false");
+    dom.waveBtn.classList.toggle("active", waveOn);
+    dom.waveBtn.setAttribute("aria-pressed", waveOn ? "true" : "false");
+    dom.wavePanel.hidden = !waveOn;
+  }
+
+  function applyLang(){
+    const s = T().sb;
+    $("tSbArrow").textContent = s.arrow;
+    $("tSbWire").textContent = s.wire;
+    $("tSbProbe").textContent = s.probe;
+    $("tSbDel").textContent = s.del;
+    $("tSbRun").textContent = running ? s.stop : s.run;
+    $("tSbStep").textContent = s.step;
+    $("tSbReset").textContent = s.reset;
+    $("tSbTrace").textContent = s.trace;
+    $("tSbWave").textContent = s.wave;
+    $("tSbExtract").textContent = s.extract;
+    $("tSbUndo").textContent = s.undo;
+    $("tSbClear").textContent = s.clear;
+    $("tSbPng").textContent = s.png;
+    $("tCatInputs").textContent = s.catInputs;
+    $("tCatGates").textContent = s.catGates;
+    $("tCatOutputs").textContent = s.catOutputs;
+    $("tCatMsi").textContent = s.catMsi;
+    $("tCatPresets").textContent = s.catPresets;
+    $("tSbLabelTxt").textContent = s.labelTxt;
+    $("tSbPinsTxt").textContent = s.pinsTxt;
+    $("tSbDup").textContent = s.dup;
+    $("tSbDelSel").textContent = selectedWireId && !selectedId ? s.delWire : s.delSel;
+    $("tSbWaveTitle").textContent = s.waveTitle;
+    dom.waveClear.textContent = s.waveClear;
+    renderPalette();
+    updateInspector();
+    updateStatusDefault();
+  }
+
+  function svgPoint(clientX, clientY){
+    const rect = dom.svg.getBoundingClientRect();
+    return {
+      x: (clientX - rect.left - view.x) / view.z,
+      y: (clientY - rect.top - view.y) / view.z
+    };
+  }
+
+  function zoomFit(){
+    if(!nodes.length){ view = { x: 0, y: 0, z: 1 }; render(); return; }
+    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    nodes.forEach(n => {
+      const sp = getSpec(n);
+      minX = Math.min(minX, n.x - 16);
+      minY = Math.min(minY, n.y - 24);
+      maxX = Math.max(maxX, n.x + sp.w + 20);
+      maxY = Math.max(maxY, n.y + sp.h + 24);
+    });
+    const rect = dom.svg.getBoundingClientRect();
+    const cw = Math.max(300, rect.width || 640);
+    const ch = Math.max(260, rect.height || 460);
+    const bw = Math.max(120, maxX - minX);
+    const bh = Math.max(120, maxY - minY);
+    const z = Math.max(0.5, Math.min(1.15, Math.min((cw - 40) / bw, (ch - 40) / bh)));
+    view.z = Math.round(z * 20) / 20;
+    view.x = Math.round((cw - bw * view.z) / 2 - minX * view.z);
+    view.y = Math.round((ch - bh * view.z) / 2 - minY * view.z);
+    render();
+  }
+
+  // Accurate Probe Formatting for ALL device types (gates, FFs, Adders, MUX, DEC, HEX, SEG7)
+  function probeDeviceText(n){
+    const s = T().sb;
+    const sp = getSpec(n);
+    if(n.type === "DISP" || n.type === "LED"){
+      return n.inConn.in0 ? (n.ins.in0 ? s.sigHi : s.sigLo) : s.sigNc;
+    }
+    if(n.type === "HEX_IN"){
+      const v = n.val & 15;
+      return `0x${v.toString(16).toUpperCase()} (${v.toString(2).padStart(4,"0")})`;
+    }
+    if(n.type === "HEX_OUT"){
+      const v = ((n.ins.b3?1:0)<<3)|((n.ins.b2?1:0)<<2)|((n.ins.b1?1:0)<<1)|(n.ins.b0?1:0);
+      return `0x${v.toString(16).toUpperCase()} (${v.toString(2).padStart(4,"0")})`;
+    }
+    if(n.type === "SEG7"){
+      const onSegs = ["a","b","c","d","e","f","g"].filter(k => n.ins[k]);
+      return onSegs.length ? `ON: ${onSegs.join(",")}` : "ALL OFF (0)";
+    }
+    const outPins = sp.pins.filter(p => p.dir === "out");
+    if(outPins.length === 1){
+      return n.outs[outPins[0].id] ? s.sigHi : s.sigLo;
+    }
+    return outPins.map(p => `${p.label || p.id}=${n.outs[p.id] ? 1 : 0}`).join(" · ");
+  }
+
+  // Extract Combinational Boolean Equation with Constant Folding & Unique Switch Variable Mapping
+  function extractEquation(){
+    const s = T().sb;
+    const map = new Map(nodes.map(n => [n.id, n]));
+    let target = nodes.find(n => n.id === selectedId && (n.type === "DISP" || n.type === "LED"));
+    if(!target) target = nodes.find(n => (n.type === "DISP" || n.type === "LED") && n.inConn && n.inConn.in0);
+    if(!target){ setStatus(s.errNoOut, "err"); return; }
+
+    // Map every distinct SW node to a guaranteed unique A-Z letter
+    const swVarMap = new Map();
+    const usedLetters = new Set();
+    const getSwVar = swNode => {
+      if(swVarMap.has(swNode.id)) return swVarMap.get(swNode.id);
+      const clean = (swNode.label || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+      let ch = clean ? clean[0] : "";
+      if(!ch || usedLetters.has(ch)){
+        for(let c = 65; c <= 90; c++){
+          const cand = String.fromCharCode(c);
+          if(!usedLetters.has(cand)){ ch = cand; break; }
+        }
+      }
+      usedLetters.add(ch);
+      swVarMap.set(swNode.id, ch);
+      return ch;
+    };
+
+    const visiting = new Set();
+    const wrap = a => (a.length === 1 || (a.length === 2 && a[1] === "'")) ? a : "(" + a + ")";
+    const negateExpr = obj => {
+      if(obj.k === "const") return { k: "const", v: obj.v ? 0 : 1 };
+      const e = obj.e;
+      return { k: "expr", e: e.length === 1 ? e + "'" : "(" + e + ")'" };
+    };
+
+    function tracePin(nodeId){
+      const n = map.get(nodeId);
+      if(!n) throw new Error("unconn");
+      if(visiting.has(nodeId)) throw new Error("cycle");
+      if(!COMBINATIONAL_TYPES.has(n.type)) throw new Error("seq");
+
+      if(n.type === "SW") return { k: "expr", e: getSwVar(n) };
+      if(n.type === "HIGH") return { k: "const", v: 1 };
+      if(n.type === "LOW") return { k: "const", v: 0 };
+
+      visiting.add(nodeId);
+      let res;
+      if(n.type === "DISP" || n.type === "LED" || n.type === "BUF"){
+        const c = n.inConn.in0;
+        if(!c) throw new Error("unconn");
+        res = tracePin(c.from);
+      }else if(n.type === "NOT"){
+        const c = n.inConn.in0;
+        if(!c) throw new Error("unconn");
+        res = negateExpr(tracePin(c.from));
+      }else if(MULTI_IN_GATES.has(n.type)){
+        const pc = n.inCount || 2;
+        const args = [];
+        for(let i = 0; i < pc; i++){
+          const c = n.inConn["in" + i];
+          if(!c) throw new Error("unconn");
+          args.push(tracePin(c.from));
+        }
+        const t = n.type;
+        if(t === "AND" || t === "NAND"){
+          if(args.some(a => a.k === "const" && a.v === 0)) res = { k: "const", v: 0 };
+          else{
+            const vars = args.filter(a => a.k === "expr").map(a => a.e);
+            if(!vars.length) res = { k: "const", v: 1 };
+            else res = { k: "expr", e: vars.length === 1 ? vars[0] : vars.map(wrap).join(" · ") };
+          }
+          if(t === "NAND") res = negateExpr(res);
+        }else if(t === "OR" || t === "NOR"){
+          if(args.some(a => a.k === "const" && a.v === 1)) res = { k: "const", v: 1 };
+          else{
+            const vars = args.filter(a => a.k === "expr").map(a => a.e);
+            if(!vars.length) res = { k: "const", v: 0 };
+            else res = { k: "expr", e: vars.length === 1 ? vars[0] : vars.map(wrap).join(" + ") };
+          }
+          if(t === "NOR") res = negateExpr(res);
+        }else if(t === "XOR" || t === "XNOR"){
+          let ones = 0;
+          const vars = [];
+          for(const a of args){
+            if(a.k === "const") ones ^= a.v;
+            else vars.push(a.e);
+          }
+          if(!vars.length){
+            res = { k: "const", v: ones };
+          }else{
+            res = { k: "expr", e: vars.length === 1 ? vars[0] : vars.map(wrap).join(" ⊕ ") };
+            if(ones) res = negateExpr(res);
+          }
+          if(t === "XNOR") res = negateExpr(res);
+        }
+      }
+      visiting.delete(nodeId);
+      return res;
+    }
+
+    try{
+      const result = tracePin(target.id);
+      const swList = [...swVarMap.values()];
+      if(swList.length > 6){ setStatus(s.errTooManyVars(swList.length), "err"); return; }
+      let exprStr;
+      if(result.k === "const"){
+        if(!swList.length){ setStatus(s.errNoInput, "err"); return; }
+        const v0 = swList[0];
+        exprStr = result.v ? `(${v0} + ${v0}')` : `(${v0} · ${v0}')`;
+      }else{
+        exprStr = result.e;
+      }
+      const fnName = ((target.label || "F").replace(/[^A-Za-z0-9_]/g, "")) || "F";
+      const safeFn = /^[A-Za-z]/.test(fnName) ? fnName : "F";
+      const decl = swList.length ? `(${swList.join(",")})` : "";
+      const fullEq = `${safeFn}${decl} = ${exprStr}`;
+      setStatus(s.extractedOk(fullEq), "probe");
+      if(onExtractCallback) onExtractCallback(fullEq);
+    }catch(e){
+      if(e.message === "cycle") setStatus(s.errCycle, "err");
+      else if(e.message === "seq") setStatus(s.errSeq, "err");
+      else setStatus(s.errUnconn, "err");
+    }
+  }
+
+  // Import parsed Equation Solver model -> Sandbox (Cascades >4-input gates cleanly with zero dropped pins!)
+  function loadFromEquationModel(m){
+    if(!m) return;
+    pushUndo();
+    if(running) toggleRun();
+    nodes = []; wires = []; nextId = 1; selectedId = null; selectedWireId = null; wireStart = null;
+    waveHistory = []; waveTick = 0;
+
+    const varNodes = {};
+    const invNodes = {};
+    const needInv = new Set();
+    const checkInv = r => { if(r.k === "lit" && r.neg) needInv.add(r.name); };
+    m.net.gates.forEach(g => g.inputs.forEach(checkInv));
+    checkInv(m.net.root);
+
+    let y = 48;
+    m.usedVars.forEach(v => {
+      const sw = createNode("SW", 48, y, { label: v, val: 0 });
+      varNodes[v] = sw;
+      if(needInv.has(v)){
+        const inv = createNode("NOT", 160, y + 4, { label: "" });
+        invNodes[v] = inv;
+        addWire(sw.id, "out", inv.id, "in0");
+      }
+      y += 80;
+    });
+
+    const baseX = needInv.size ? 288 : 192;
+    const colY = {};
+    const allocPos = col => {
+      const cy = colY[col] || 48;
+      colY[col] = cy + 96;
+      return { x: baseX + col * 144, y: cy };
+    };
+
+    // Recursively build a balanced tree of 2..4 input gates for arbitrary arity!
+    function buildGateTree(baseType, isNeg, srcNodes, startCol){
+      const posType = baseType.toUpperCase(); // AND | OR | XOR
+      const rootType = isNeg ? ({ and:"NAND", or:"NOR", xor:"XNOR" }[baseType]) : posType;
+      if(srcNodes.length <= 4){
+        const pos = allocPos(startCol);
+        const gn = createNode(rootType, pos.x, pos.y, { label: "", inCount: Math.max(2, srcNodes.length) });
+        srcNodes.forEach((sn, i) => addWire(sn.id, "out", gn.id, "in" + i));
+        return { node: gn, col: startCol };
+      }
+      // Split into chunks of <=4 using non-inverted baseType, then combine
+      const chunks = [];
+      for(let i = 0; i < srcNodes.length; i += 4){
+        const slice = srcNodes.slice(i, i + 4);
+        if(slice.length === 1){
+          chunks.push({ node: slice[0], col: startCol - 1 });
+        }else{
+          const pos = allocPos(startCol);
+          const gn = createNode(posType, pos.x, pos.y, { label: "", inCount: slice.length });
+          slice.forEach((sn, idx) => addWire(sn.id, "out", gn.id, "in" + idx));
+          chunks.push({ node: gn, col: startCol });
+        }
+      }
+      return buildGateTree(baseType, isNeg, chunks.map(c => c.node), startCol + 1);
+    }
+
+    const builtMap = new Map();
+    function buildRef(r){
+      if(r.k === "lit") return { node: r.neg ? invNodes[r.name] : varNodes[r.name], col: -1 };
+      const g = r.g;
+      if(builtMap.has(g.id)) return builtMap.get(g.id);
+      const childBuilt = g.inputs.map(buildRef);
+      const nextCol = childBuilt.reduce((mx, c) => Math.max(mx, c.col + 1), 0);
+      const built = buildGateTree(g.type, g.neg, childBuilt.map(c => c.node), nextCol);
+      builtMap.set(g.id, built);
+      return built;
+    }
+
+    const rootBuilt = buildRef(m.net.root);
+    const outX = baseX + Math.max(1, rootBuilt.col + 1) * 144;
+    const disp = createNode("DISP", outX, rootBuilt.node.y, { label: m.name || "F" });
+    addWire(rootBuilt.node.id, "out", disp.id, "in0");
+
+    simulate(false, true);
+    zoomFit();
+    updateInspector();
+    updateStatusDefault();
+  }
+
+  function loadPreset(key, skipUndo){
+    if(!skipUndo) pushUndo();
+    if(running) toggleRun();
+    nodes = []; wires = []; nextId = 1; selectedId = null; selectedWireId = null; wireStart = null;
+    waveHistory = []; waveTick = 0;
+
+    if(key === "ha"){
+      const a = createNode("SW", 48, 64, { label: "A", val: 1 });
+      const b = createNode("SW", 48, 160, { label: "B", val: 1 });
+      const x = createNode("XOR", 208, 64, { label: "" });
+      const an = createNode("AND", 208, 160, { label: "" });
+      const s = createNode("DISP", 368, 64, { label: "Sum" });
+      const c = createNode("DISP", 368, 160, { label: "Carry" });
+      addWire(a.id, "out", x.id, "in0");
+      addWire(b.id, "out", x.id, "in1");
+      addWire(a.id, "out", an.id, "in0");
+      addWire(b.id, "out", an.id, "in1");
+      addWire(x.id, "out", s.id, "in0");
+      addWire(an.id, "out", c.id, "in0");
+    }else if(key === "xor_nand"){
+      const a = createNode("SW", 48, 80, { label: "A", val: 1 });
+      const b = createNode("SW", 48, 192, { label: "B", val: 0 });
+      const g1 = createNode("NAND", 176, 136, { label: "" });
+      const g2 = createNode("NAND", 304, 64, { label: "" });
+      const g3 = createNode("NAND", 304, 208, { label: "" });
+      const g4 = createNode("NAND", 432, 136, { label: "" });
+      const f = createNode("DISP", 560, 136, { label: "F" });
+      addWire(a.id, "out", g1.id, "in0");
+      addWire(b.id, "out", g1.id, "in1");
+      addWire(a.id, "out", g2.id, "in0");
+      addWire(g1.id, "out", g2.id, "in1");
+      addWire(g1.id, "out", g3.id, "in0");
+      addWire(b.id, "out", g3.id, "in1");
+      addWire(g2.id, "out", g4.id, "in0");
+      addWire(g3.id, "out", g4.id, "in1");
+      addWire(g4.id, "out", f.id, "in0");
+    }else if(key === "fa"){
+      const a = createNode("SW", 48, 48, { label: "A", val: 1 });
+      const b = createNode("SW", 48, 128, { label: "B", val: 1 });
+      const ci = createNode("SW", 48, 208, { label: "Cin", val: 1 });
+      const fa = createNode("FA", 208, 112, { label: "FA1" });
+      const s = createNode("DISP", 384, 96, { label: "S" });
+      const co = createNode("LED", 384, 176, { label: "Cout" });
+      addWire(a.id, "out", fa.id, "A");
+      addWire(b.id, "out", fa.id, "B");
+      addWire(ci.id, "out", fa.id, "Cin");
+      addWire(fa.id, "S", s.id, "in0");
+      addWire(fa.id, "Cout", co.id, "in0");
+    }else if(key === "hex_demo"){
+      const hk = createNode("HEX_IN", 64, 96, { label: "IN", val: 10 });
+      const hd = createNode("HEX_OUT", 288, 96, { label: "OUT" });
+      const l3 = createNode("LED", 288, 224, { label: "MSB" });
+      addWire(hk.id, "b3", hd.id, "b3");
+      addWire(hk.id, "b2", hd.id, "b2");
+      addWire(hk.id, "b1", hd.id, "b1");
+      addWire(hk.id, "b0", hd.id, "b0");
+      addWire(hk.id, "b3", l3.id, "in0");
+    }else if(key === "counter3"){
+      const clk = createNode("CLK", 32, 128, { label: "CLK", val: 0 });
+      const hi = createNode("HIGH", 32, 48, { label: "+V" });
+      const f0 = createNode("JK_FF", 144, 96, { label: "Q0" });
+      const f1 = createNode("JK_FF", 272, 96, { label: "Q1" });
+      const f2 = createNode("JK_FF", 400, 96, { label: "Q2" });
+      const hd = createNode("HEX_OUT", 544, 96, { label: "CNT" });
+      const l0 = createNode("LED", 160, 224, { label: "b0" });
+      const l1 = createNode("LED", 288, 224, { label: "b1" });
+      const l2 = createNode("LED", 416, 224, { label: "b2" });
+      [f0, f1, f2].forEach(ff => {
+        addWire(hi.id, "out", ff.id, "J");
+        addWire(hi.id, "out", ff.id, "K");
+      });
+      addWire(clk.id, "out", f0.id, "CLK");
+      addWire(f0.id, "Qn", f1.id, "CLK");
+      addWire(f1.id, "Qn", f2.id, "CLK");
+      addWire(f0.id, "Q", hd.id, "b0");
+      addWire(f1.id, "Q", hd.id, "b1");
+      addWire(f2.id, "Q", hd.id, "b2");
+      addWire(f0.id, "Q", l0.id, "in0");
+      addWire(f1.id, "Q", l1.id, "in0");
+      addWire(f2.id, "Q", l2.id, "in0");
+    }else if(key === "shift3"){
+      const din = createNode("SW", 32, 80, { label: "Din", val: 1 });
+      const clk = createNode("CLK", 32, 176, { label: "CLK", val: 0 });
+      const d0 = createNode("D_FF", 160, 96, { label: "FF0" });
+      const d1 = createNode("D_FF", 288, 96, { label: "FF1" });
+      const d2 = createNode("D_FF", 416, 96, { label: "FF2" });
+      const l0 = createNode("LED", 176, 208, { label: "Q0" });
+      const l1 = createNode("LED", 304, 208, { label: "Q1" });
+      const l2 = createNode("LED", 432, 208, { label: "Q2" });
+      addWire(din.id, "out", d0.id, "D");
+      addWire(d0.id, "Q", d1.id, "D");
+      addWire(d1.id, "Q", d2.id, "D");
+      [d0, d1, d2].forEach(ff => addWire(clk.id, "out", ff.id, "CLK"));
+      addWire(d0.id, "Q", l0.id, "in0");
+      addWire(d1.id, "Q", l1.id, "in0");
+      addWire(d2.id, "Q", l2.id, "in0");
+    }
+
+    simulate(true, true);
+    zoomFit();
+    updateInspector();
+    updateStatusDefault();
+  }
+
+  function exportPNG(){
+    if(!nodes.length) return;
+    let minX = 1e9, minY = 1e9, maxX = -1e9, maxY = -1e9;
+    nodes.forEach(n => {
+      const sp = getSpec(n);
+      minX = Math.min(minX, n.x - 24);
+      minY = Math.min(minY, n.y - 30);
+      maxX = Math.max(maxX, n.x + sp.w + 24);
+      maxY = Math.max(maxY, n.y + sp.h + 28);
+    });
+    const w = Math.ceil(maxX - minX), h = Math.ceil(maxY - minY);
+    const cs = getComputedStyle(document.documentElement);
+    const g = v => cs.getPropertyValue(v).trim();
+    const clone = dom.svg.cloneNode(true);
+    clone.setAttribute("width", w);
+    clone.setAttribute("height", h);
+    clone.setAttribute("viewBox", `${minX} ${minY} ${w} ${h}`);
+    const vp = clone.querySelector("#sbViewport");
+    if(vp) vp.setAttribute("transform", "");
+    const pv = clone.querySelector("#sbWirePreview");
+    if(pv) pv.remove();
+    clone.querySelectorAll(".sb-sel-ring").forEach(r => r.remove());
+    const st = document.createElementNS(SVG_NS, "style");
+    st.textContent =
+      `.sb-lead{stroke:${g("--ink")};stroke-width:2;stroke-linecap:round}`+
+      `.sb-clk-wave{fill:none;stroke:${g("--ink")};stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}`+
+      `.sb-clk-wave.on{stroke:${g("--hi-text")}}`+
+      `.sb-const-lbl{font:700 12px monospace;fill:${g("--ink")};text-anchor:middle}`+
+      `.sb-const-lbl.on{fill:${g("--hi-text")}}`+
+      `.sb-wire{fill:none;stroke:${g("--lo")};stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}`+
+      `.sb-wire.hi{stroke:${g("--hi")};stroke-width:3}`+
+      `.sb-wire.lo{stroke:#3b82f6;stroke-width:2.4}`+
+      `.sb-wire.notrace{stroke:${g("--ink-2")};stroke-width:2.2}`+
+      `.sb-wire-hit,.sb-pin-hit{fill:none;stroke:none}`+
+      `.sb-jdot{fill:${g("--lo")}}.sb-jdot.hi{fill:${g("--hi")}}.sb-jdot.lo{fill:#3b82f6}.sb-jdot.notrace{fill:${g("--ink-2")}}`+
+      `.sb-body{fill:${g("--surface")};stroke:${g("--ink")};stroke-width:2;stroke-linejoin:round}`+
+      `.sb-body.hi-stroke{stroke:${g("--hi")}}`+
+      `.sb-body.dark-disp{fill:#111827}`+
+      `.gate-arc{fill:none;stroke:${g("--ink")};stroke-width:2}.gate-arc.on{stroke:${g("--hi")}}`+
+      `.sb-lbl{font:700 12px monospace;fill:${g("--ink")};text-anchor:middle}`+
+      `.sb-sublbl{font:600 9.5px monospace;fill:${g("--ink-2")};text-anchor:middle}`+
+      `.sb-pin-lbl{font:600 9px monospace;fill:${g("--ink-2")}}`+
+      `.sb-pin-dot{fill:${g("--surface")};stroke:${g("--ink")};stroke-width:1.8}`+
+      `.sb-pin-dot.hi{fill:${g("--hi")};stroke:${g("--hi")}}`+
+      `.sb-pin-dot.lo{fill:#3b82f6;stroke:#3b82f6}`+
+      `.sb-sw-box{fill:${g("--surface-2")};stroke:${g("--ink")};stroke-width:2}`+
+      `.sb-sw-box.on{fill:${g("--hi-bg")};stroke:${g("--hi")}}`+
+      `.sb-sw-val{font:700 18px monospace;fill:${g("--ink")};text-anchor:middle}`+
+      `.sb-sw-box.on + .sb-sw-val{fill:${g("--hi-text")}}`+
+      `.sb-led-glow{fill:${g("--surface-2")};stroke:${g("--ink")};stroke-width:2}`+
+      `.sb-led-glow.on{fill:#10b981;stroke:#059669}`+
+      `.sb-seg{fill:#334155}.sb-seg.on{fill:#ef4444}`;
+    const bg = document.createElementNS(SVG_NS, "rect");
+    bg.setAttribute("x", minX); bg.setAttribute("y", minY);
+    bg.setAttribute("width", w); bg.setAttribute("height", h);
+    bg.setAttribute("fill", g("--surface"));
+    clone.insertBefore(bg, clone.firstChild);
+    clone.insertBefore(st, clone.firstChild);
+    const data = new XMLSerializer().serializeToString(clone);
+    const blob = new Blob([data], { type: "image/svg+xml;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas");
+      c.width = w * 2; c.height = h * 2;
+      const ctx = c.getContext("2d");
+      ctx.scale(2, 2);
+      ctx.drawImage(img, 0, 0);
+      URL.revokeObjectURL(url);
+      c.toBlob(b => {
+        const u = URL.createObjectURL(b);
+        const a = document.createElement("a");
+        a.href = u; a.download = "Hayder_Sandbox_Circuit.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(u);
+      }, "image/png");
+    };
+    img.src = url;
+  }
+
+  function bindEvents(){
+    document.querySelectorAll("[data-sbtool]").forEach(b => {
+      b.addEventListener("click", () => {
+        tool = b.dataset.sbtool;
+        placingType = null;
+        wireStart = null;
+        dom.wirePreview.hidden = true;
+        updateToolbarUI();
+        renderPalette();
+        updateStatusDefault();
+        render();
+      });
+    });
+
+    dom.cats.addEventListener("click", e => {
+      const b = e.target.closest(".sb-cat");
+      if(!b) return;
+      activeCat = b.dataset.cat;
+      renderPalette();
+    });
+
+    dom.parts.addEventListener("click", e => {
+      const pre = e.target.closest("[data-preset]");
+      if(pre){ loadPreset(pre.dataset.preset, false); return; }
+      const p = e.target.closest("[data-place]");
+      if(!p) return;
+      const t = p.dataset.place;
+      placingType = (placingType === t) ? null : t;
+      wireStart = null;
+      dom.wirePreview.hidden = true;
+      tool = "arrow";
+      updateToolbarUI();
+      renderPalette();
+      updateStatusDefault();
+    });
+
+    dom.runBtn.addEventListener("click", toggleRun);
+    dom.stepBtn.addEventListener("click", stepClock);
+    dom.resetBtn.addEventListener("click", resetSim);
+    dom.traceBtn.addEventListener("click", () => { traceOn = !traceOn; updateToolbarUI(); render(); });
+    dom.waveBtn.addEventListener("click", () => {
+      waveOn = !waveOn;
+      updateToolbarUI();
+      if(waveOn){ simulate(true, false); renderWaveforms(); }
+    });
+    dom.waveClear.addEventListener("click", () => { waveHistory = []; waveTick = 0; renderWaveforms(); });
+    dom.extractBtn.addEventListener("click", extractEquation);
+    dom.undoBtn.addEventListener("click", undo);
+    dom.clearBtn.addEventListener("click", () => {
+      if(!nodes.length) return;
+      pushUndo();
+      if(running) toggleRun();
+      nodes = []; wires = []; selectedId = null; selectedWireId = null; wireStart = null;
+      waveHistory = []; waveTick = 0;
+      render(); updateInspector(); updateStatusDefault();
+      if(waveOn) renderWaveforms();
+    });
+    dom.pngBtn.addEventListener("click", exportPNG);
+
+    dom.inspLabel.addEventListener("input", () => {
+      const n = nodes.find(x => x.id === selectedId);
+      if(!n) return;
+      n.label = dom.inspLabel.value;
+      render();
+    });
+    dom.inspPinsWrap.addEventListener("click", e => {
+      const b = e.target.closest(".sb-pincnt");
+      if(!b) return;
+      const n = nodes.find(x => x.id === selectedId);
+      if(!n || !MULTI_IN_GATES.has(n.type)) return;
+      const pc = +b.dataset.pc;
+      if(n.inCount === pc) return;
+      pushUndo();
+      n.inCount = pc;
+      const validPins = new Set(getSpec(n).pins.map(p => p.id));
+      wires = wires.filter(w => !(w.to === n.id && !validPins.has(w.toPin)));
+      simulate();
+      render();
+      updateInspector();
+    });
+    dom.dupBtn.addEventListener("click", () => {
+      const n = nodes.find(x => x.id === selectedId);
+      if(!n) return;
+      pushUndo();
+      const copy = createNode(n.type, n.x + 32, n.y + 32, { inCount: n.inCount, val: n.val });
+      selectedId = copy.id;
+      selectedWireId = null;
+      simulate(); render(); updateInspector();
+    });
+    dom.delSelBtn.addEventListener("click", () => {
+      if(selectedId) deleteNode(selectedId);
+      else if(selectedWireId) deleteWire(selectedWireId);
+    });
+
+    dom.zoomIn.addEventListener("click", () => { view.z = Math.min(2, Math.round((view.z + 0.15) * 20) / 20); render(); });
+    dom.zoomOut.addEventListener("click", () => { view.z = Math.max(0.45, Math.round((view.z - 0.15) * 20) / 20); render(); });
+    dom.zoomFit.addEventListener("click", zoomFit);
+
+    // Smooth mouse-wheel zoom centered on cursor (Desktop / Laptop)
+    dom.svg.addEventListener("wheel", e => {
+      e.preventDefault();
+      const rect = dom.svg.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const oldZ = view.z;
+      const factor = e.deltaY < 0 ? 1.12 : 0.89;
+      const newZ = Math.max(0.45, Math.min(2.2, Math.round(oldZ * factor * 100) / 100));
+      view.x = mx - (mx - view.x) * (newZ / oldZ);
+      view.y = my - (my - view.y) * (newZ / oldZ);
+      view.z = newZ;
+      render();
+    }, { passive: false });
+
+    dom.svg.addEventListener("pointerdown", e => {
+      const pt = svgPoint(e.clientX, e.clientY);
+
+      // 1. Place Mode
+      if(placingType){
+        pushUndo();
+        const tmp = { type: placingType, inCount: 2 };
+        const sp = getSpec(tmp);
+        const node = createNode(placingType, pt.x - sp.w / 2, pt.y - sp.h / 2);
+        selectedId = node.id;
+        selectedWireId = null;
+        placingType = null;
+        simulate(true, false);
+        render();
+        renderPalette();
+        updateToolbarUI();
+        updateInspector();
+        updateStatusDefault();
+        return;
+      }
+
+      // 2. Pin hit (Click-to-wire AND Drag-to-wire!)
+      const pinHit = e.target.closest(".sb-pin-hit");
+      if(pinHit){
+        const nid = pinHit.dataset.nid, pid = pinHit.dataset.pid, pdir = pinHit.dataset.pdir;
+        const n = nodes.find(x => x.id === nid);
+        if(tool === "probe" && n){
+          const s = T().sb;
+          let stTxt;
+          if(pdir === "out") stTxt = n.outs[pid] ? s.sigHi : s.sigLo;
+          else stTxt = n.inConn[pid] ? (n.ins[pid] ? s.sigHi : s.sigLo) : s.sigNc;
+          setStatus(s.probeMsg(`${n.label || n.type}.${pid}`, stTxt), "probe");
+          return;
+        }
+        if(tool === "delete"){
+          pushUndo();
+          wires = wires.filter(w => !((w.from === nid && w.fromPin === pid) || (w.to === nid && w.toPin === pid)));
+          simulate(); render();
+          return;
+        }
+        if(!wireStart){
+          wireStart = { nodeId: nid, pinId: pid, dir: pdir, startX: e.clientX, startY: e.clientY, dragged: false };
+          selectedWireId = null;
+          updateStatusDefault();
+          render();
+        }else{
+          if(wireStart.nodeId === nid && wireStart.pinId === pid){
+            wireStart = null;
+          }else{
+            pushUndo();
+            const ok = addWire(wireStart.nodeId, wireStart.pinId, nid, pid);
+            if(!ok) undoStack.pop();
+            wireStart = null;
+            simulate(true, false);
+          }
+          dom.wirePreview.hidden = true;
+          updateStatusDefault();
+          render();
+        }
+        return;
+      }
+
+      // 3. Wire hit
+      const wireHit = e.target.closest(".sb-wire-hit");
+      if(wireHit){
+        const wid = wireHit.dataset.wid;
+        if(tool === "delete"){ deleteWire(wid); return; }
+        if(tool === "probe"){
+          const w = wires.find(x => x.id === wid);
+          if(w){
+            const src = nodes.find(x => x.id === w.from);
+            const v = src && src.outs[w.fromPin] ? 1 : 0;
+            const s = T().sb;
+            setStatus(s.probeMsg(`${src.label || src.type}.${w.fromPin}`, v ? s.sigHi : s.sigLo), "probe");
+          }
+          return;
+        }
+        if(tool === "arrow"){
+          selectedId = null;
+          selectedWireId = wid;
+          updateInspector();
+          render();
+          return;
+        }
+      }
+
+      // 4. Node hit
+      const nodeEl = e.target.closest(".sb-node");
+      if(nodeEl){
+        const nid = nodeEl.dataset.nid;
+        const n = nodes.find(x => x.id === nid);
+        if(!n) return;
+        if(tool === "delete"){ deleteNode(nid); return; }
+        if(tool === "probe"){
+          const s = T().sb;
+          setStatus(s.probeMsg(n.label || n.type, probeDeviceText(n)), "probe");
+          return;
+        }
+        if(wireStart){ wireStart = null; dom.wirePreview.hidden = true; updateStatusDefault(); }
+        selectedId = nid;
+        selectedWireId = null;
+        updateInspector();
+        render();
+
+        const actionEl = e.target.closest("[data-action]");
+        dragState = {
+          mode: "node",
+          nid,
+          startX: e.clientX,
+          startY: e.clientY,
+          origX: n.x,
+          origY: n.y,
+          moved: false,
+          action: actionEl ? actionEl.dataset.action : null,
+          undoSaved: false
+        };
+        try{ dom.svg.setPointerCapture && dom.svg.setPointerCapture(e.pointerId); }catch(_){}
+        return;
+      }
+
+      // 5. Empty canvas click
+      if(wireStart){
+        wireStart = null;
+        dom.wirePreview.hidden = true;
+        updateStatusDefault();
+        render();
+        return;
+      }
+      selectedId = null;
+      selectedWireId = null;
+      updateInspector();
+      render();
+      dragState = {
+        mode: "pan",
+        startX: e.clientX,
+        startY: e.clientY,
+        origVx: view.x,
+        origVy: view.y
+      };
+      try{ dom.svg.setPointerCapture && dom.svg.setPointerCapture(e.pointerId); }catch(_){}
+    });
+
+    dom.svg.addEventListener("pointermove", e => {
+      if(wireStart){
+        if(Math.hypot(e.clientX - wireStart.startX, e.clientY - wireStart.startY) > 12){
+          wireStart.dragged = true;
+        }
+        const src = nodes.find(x => x.id === wireStart.nodeId);
+        const p1 = src && getPinPos(src, wireStart.pinId);
+        if(p1){
+          const pt = svgPoint(e.clientX, e.clientY);
+          dom.wirePreview.setAttribute("d", wirePath(p1.x, p1.y, pt.x, pt.y));
+          dom.wirePreview.hidden = false;
+        }
+      }
+      if(!dragState) return;
+      const dx = e.clientX - dragState.startX;
+      const dy = e.clientY - dragState.startY;
+      if(dragState.mode === "node"){
+        if(Math.abs(dx) > 5 || Math.abs(dy) > 5){
+          if(!dragState.undoSaved){ pushUndo(); dragState.undoSaved = true; }
+          dragState.moved = true;
+          const n = nodes.find(x => x.id === dragState.nid);
+          if(n){
+            n.x = snap(dragState.origX + dx / view.z);
+            n.y = snap(dragState.origY + dy / view.z);
+            render();
+          }
+        }
+      }else if(dragState.mode === "pan"){
+        view.x = dragState.origVx + dx;
+        view.y = dragState.origVy + dy;
+        render();
+      }
+    });
+
+    const endPointer = e => {
+      // Complete Drag-to-Wire if user dragged from Pin A and released on Pin B
+      if(wireStart && wireStart.dragged){
+        const elAt = document.elementFromPoint && document.elementFromPoint(e.clientX, e.clientY);
+        const pinHit = elAt && elAt.closest && elAt.closest(".sb-pin-hit");
+        if(pinHit && !(pinHit.dataset.nid === wireStart.nodeId && pinHit.dataset.pid === wireStart.pinId)){
+          pushUndo();
+          const ok = addWire(wireStart.nodeId, wireStart.pinId, pinHit.dataset.nid, pinHit.dataset.pid);
+          if(!ok) undoStack.pop();
+          wireStart = null;
+          dom.wirePreview.hidden = true;
+          simulate(true, false);
+          updateStatusDefault();
+          render();
+        }else{
+          wireStart = null;
+          dom.wirePreview.hidden = true;
+          updateStatusDefault();
+          render();
+        }
+      }
+      if(!dragState) return;
+      if(dragState.mode === "node" && !dragState.moved && dragState.action){
+        const n = nodes.find(x => x.id === dragState.nid);
+        if(n){
+          if(dragState.action === "toggle"){
+            n.val = n.val ? 0 : 1;
+            simulate(true, false);
+            render();
+          }else if(dragState.action === "hexstep"){
+            n.val = (n.val + 1) & 15;
+            simulate(true, false);
+            render();
+          }
+        }
+      }
+      dragState = null;
+    };
+    dom.svg.addEventListener("pointerup", endPointer);
+    dom.svg.addEventListener("pointercancel", () => { dragState = null; });
+
+    window.addEventListener("keydown", e => {
+      if(dom.view.hidden) return;
+      if(document.activeElement && document.activeElement.tagName === "INPUT") return;
+      if(e.key === "Escape"){
+        placingType = null; wireStart = null; dom.wirePreview.hidden = true;
+        tool = "arrow"; updateToolbarUI(); renderPalette(); updateStatusDefault(); render();
+      }else if(e.key === "Delete" || e.key === "Backspace"){
+        if(selectedId) deleteNode(selectedId);
+        else if(selectedWireId) deleteWire(selectedWireId);
+      }
+    });
+  }
+
+  function init(onExtract){
+    if(initialized) return;
+    initialized = true;
+    onExtractCallback = onExtract;
+    bindEvents();
+    applyLang();
+    loadPreset("ha", true);
+  }
+
+  return {
+    init,
+    applyLang,
+    loadFromEquationModel,
+    onShow(){ setTimeout(zoomFit, 20); }
+  };
+})();
+
+  const tabEq = $("tabEq"), tabSb = $("tabSb"), eqView = $("eqView"), sbView = $("sandboxView");
+  function switchTab(which){
+    const isEq = which === "eq";
+    tabEq.setAttribute("aria-selected", isEq ? "true" : "false");
+    tabSb.setAttribute("aria-selected", isEq ? "false" : "true");
+    eqView.hidden = !isEq;
+    sbView.hidden = isEq;
+    if(!isEq) SandboxApp.onShow();
+    else fit();
+  }
+  tabEq.addEventListener("click", () => switchTab("eq"));
+  tabSb.addEventListener("click", () => switchTab("sb"));
+  $("openInSbBtn").addEventListener("click", () => {
+    if(!model) return;
+    SandboxApp.loadFromEquationModel(model);
+    switchTab("sb");
+  });
+
+  SandboxApp.init(extractedEq => {
+    el.eq.value = extractedEq;
+    update();
+    switchTab("eq");
   });
 
   applyLang();
