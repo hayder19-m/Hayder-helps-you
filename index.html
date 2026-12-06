@@ -514,6 +514,37 @@ footer{
 .sb-wave-wrap{direction:ltr; overflow-x:auto; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); padding:8px}
 .sb-wave-wrap svg{display:block}
 
+
+/* Using Gates Implementation Bar */
+.gmode-bar{
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  margin-top:11px; padding-top:11px; border-top:1px dashed var(--line);
+}
+.gmode-group{display:flex; flex-wrap:wrap; align-items:center; gap:5px}
+.gmode-lbl{font-size:12.5px; font-weight:700; color:var(--ink-2); margin-inline-end:3px}
+.gmode-btn{
+  border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2);
+  padding:5px 10px; border-radius:8px; font-size:12.5px; font-weight:700;
+  cursor:pointer; transition:all .14s; touch-action:manipulation; white-space:nowrap;
+}
+.gmode-btn:hover{border-color:var(--accent); color:var(--accent); background:var(--surface)}
+.gmode-btn[aria-pressed="true"]{
+  background:var(--accent); color:var(--accent-on); border-color:var(--accent);
+  box-shadow:0 2px 6px rgba(37,99,235,.25);
+}
+.gmode-banner{
+  margin:0 0 10px; padding:8px 12px; border-radius:9px;
+  background:var(--accent-soft); border:1px solid color-mix(in srgb, var(--accent) 26%, transparent);
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;
+  font-size:13px;
+}
+.gmode-banner-txt{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.gmode-pill{
+  font-size:11.5px; font-weight:700; padding:2px 8px; border-radius:999px;
+  background:var(--accent); color:var(--accent-on); white-space:nowrap;
+}
+.gmode-banner code{font-family:var(--font-mono); font-size:13px; color:var(--ink); word-break:break-word; direction:ltr; unicode-bidi:isolate}
+
 </style>
 </head>
 <body>
@@ -598,6 +629,21 @@ footer{
       <button class="chip" type="button" data-eq="F = (A NAND B) NOR C">(A NAND B) NOR C</button>
       <button class="chip" type="button" data-eq="F = A'B'C + A'BC' + AB'C' + ABC">A'B'C + A'BC' + AB'C' + ABC</button>
     </div>
+
+    <div class="gmode-bar" role="region" aria-label="Gate Implementation">
+      <div class="gmode-group" role="group" aria-label="Using Gates">
+        <span class="gmode-lbl" id="tUsingLbl">باستخدام بوابات:</span>
+        <button type="button" class="gmode-btn" data-gmode="orig" aria-pressed="true" id="tGmOrig">الأصلية (Base)</button>
+        <button type="button" class="gmode-btn" data-gmode="basic" aria-pressed="false" id="tGmBasic">AND · OR · NOT</button>
+        <button type="button" class="gmode-btn" data-gmode="nand" aria-pressed="false" id="tGmNand">NAND فقط</button>
+        <button type="button" class="gmode-btn" data-gmode="nor" aria-pressed="false" id="tGmNor">NOR فقط</button>
+      </div>
+      <div class="gmode-group" role="group" aria-label="Gate Inputs">
+        <span class="gmode-lbl" id="tArityLbl">عدد المداخل:</span>
+        <button type="button" class="gmode-btn" data-arity="multi" aria-pressed="true" id="tArMulti">متعدد (2+)</button>
+        <button type="button" class="gmode-btn" data-arity="two" aria-pressed="false" id="tArTwo">مدخلان فقط (2-In)</button>
+      </div>
+    </div>
     <p id="msg" class="msg" role="status" hidden></p>
     <details class="syntax">
       <summary id="tSyntaxTitle"></summary>
@@ -618,6 +664,13 @@ footer{
         </div>
       </div>
       <div class="eqcap" id="eqcap"></div>
+      <div class="gmode-banner" id="gmodeBanner" hidden>
+        <div class="gmode-banner-txt">
+          <span class="gmode-pill" id="gmodePill"></span>
+          <code id="gmodeExpr" dir="ltr"></code>
+        </div>
+        <button type="button" class="btn-ghost" id="gmodeCopy"></button>
+      </div>
       <div class="canvas" id="canvas"></div>
       <p class="legend" id="legend">
         <span><i class="l-hi"></i><span id="tSig1"></span></span>
@@ -854,6 +907,15 @@ const I18N = {
     tabEq: "محلل المعادلات",
     tabSb: "المحاكي الحر (Sandbox)",
     openInSb: "افتح في المحاكي",
+    usingLbl: "باستخدام بوابات:",
+    gmOrig: "الأصلية (Base)",
+    gmBasic: "AND · OR · NOT",
+    gmNand: "NAND فقط",
+    gmNor: "NOR فقط",
+    arityLbl: "عدد المداخل:",
+    arMulti: "متعدد (2+)",
+    arTwo: "مدخلان فقط (2-In)",
+    sbErrUnconnGate: g => `البوابة (${g}) تحتوي على مدخل غير موصّل؛ وصّل جميع مداخلها بالأسلاك أولاً.`,
     sb: {
       arrow: "تحديد", wire: "سلك", probe: "مسبار", del: "حذف",
       run: "تشغيل", stop: "إيقاف", step: "خطوة", reset: "تصفير",
@@ -963,6 +1025,15 @@ const I18N = {
     tabEq: "شیکارکرێ هاوکێشان",
     tabSb: "تاقیگەها بازنان (Sandbox)",
     openInSb: "د تاقیگەهێ دا ڤەکە",
+    usingLbl: "ب کارئینانا دەرگەهان:",
+    gmOrig: "بنەڕەتی (Base)",
+    gmBasic: "AND · OR · NOT",
+    gmNand: "NAND بتنێ",
+    gmNor: "NOR بتنێ",
+    arityLbl: "هەژمارا تێکەران:",
+    arMulti: "فرە-تێکەر (2+)",
+    arTwo: "بتنێ 2 تێکەر (2-In)",
+    sbErrUnconnGate: g => `دەرگەهێ (${g}) تێکەرەکێ نەگرێدایی هەیە؛ هەمی تێکەرێن وێ گرێبدە.`,
     sb: {
       arrow: "دەستنیشانکرن", wire: "وایەر", probe: "پشکنەر", del: "ژێبرن",
       run: "کارپێکرن", stop: "ڕاوستاندن", step: "پێنگاڤ", reset: "سفرکرن",
@@ -1072,6 +1143,15 @@ const I18N = {
     tabEq: "Equation Solver",
     tabSb: "Circuit Sandbox",
     openInSb: "Open in Sandbox",
+    usingLbl: "Using gates:",
+    gmOrig: "Base (Original)",
+    gmBasic: "AND · OR · NOT",
+    gmNand: "NAND Only",
+    gmNor: "NOR Only",
+    arityLbl: "Gate inputs:",
+    arMulti: "Multi-Input (2+)",
+    arTwo: "2-Input Only",
+    sbErrUnconnGate: g => `Gate (${g}) has an unconnected input pin; wire all its inputs first.`,
     sb: {
       arrow: "Select", wire: "Wire", probe: "Probe", del: "Delete",
       run: "Run", stop: "Stop", step: "Step", reset: "Reset",
@@ -1257,21 +1337,210 @@ function collectVars(n,set){
   return set;
 }
 
-function buildNet(ast){
-  const gates=[];
-  function ref(node){
-    if(node.t==="var")return{k:"lit",name:node.name,neg:false};
-    if(node.t==="not"&&node.a.t==="var")return{k:"lit",name:node.a.name,neg:true};
-    const core=node.t==="not"?node.a:node;
-    const inputs=core.args.map(ref);
-    let level=1;
-    inputs.forEach(r=>{if(r.k==="gate")level=Math.max(level,r.g.level+1);});
-    const g={id:gates.length,type:core.t,neg:node.t==="not",inputs,level,expr:node};
-    gates.push(g);
-    return{k:"gate",g};
+function extractUsingDirective(raw){
+  const m = /\s+using\s+([^=]+)$/i.exec(raw);
+  if(!m) return { clean: raw, gateMode: null, arityMode: null };
+  const tail = m[1].toLowerCase();
+  let gateMode = null, arityMode = null;
+  if(/\bnand\b/.test(tail)) gateMode = "nand";
+  else if(/\bnor\b/.test(tail)) gateMode = "nor";
+  else if(/\bbasic\b/.test(tail) || (/\band\b/.test(tail) && /\bor\b/.test(tail))) gateMode = "basic";
+  else if(/\b(base|orig|original|all)\b/.test(tail)) gateMode = "orig";
+  if(/\b(2[\s-]*in|2[\s-]*input|two)\b/.test(tail) || /\b2\b/.test(tail)) arityMode = "two";
+  else if(/\b(multi|any|more)\b/.test(tail)) arityMode = "multi";
+  if(!gateMode && !arityMode) return { clean: raw, gateMode: null, arityMode: null };
+  return { clean: raw.slice(0, m.index).trim(), gateMode, arityMode };
+}
+
+function binarizeAst(node){
+  if(node.t === "var") return node;
+  if(node.t === "not") return { t: "not", a: binarizeAst(node.a) };
+  const args = node.args.map(binarizeAst);
+  if(args.length <= 2) return { t: node.t, args };
+  function buildBal(arr){
+    if(arr.length === 1) return arr[0];
+    if(arr.length === 2) return { t: node.t, args: arr };
+    const mid = Math.ceil(arr.length / 2);
+    return { t: node.t, args: [buildBal(arr.slice(0, mid)), buildBal(arr.slice(mid))] };
   }
-  const root=ref(ast);
-  return{gates,root};
+  return buildBal(args);
+}
+
+function synthesizeNet(ast, gateMode, arityMode){
+  gateMode = gateMode || "orig";
+  arityMode = arityMode || "multi";
+  const workAst = arityMode === "two" ? binarizeAst(ast) : ast;
+  const gates = [];
+
+  function addGate(type, neg, inputs, isInv, invSrc){
+    const g = { id: gates.length, type, neg: !!neg, inputs, level: 1, isInv: !!isInv, invSrc: invSrc || null };
+    gates.push(g);
+    return { k: "gate", g };
+  }
+
+  let root;
+  if(gateMode === "orig"){
+    function refOrig(node){
+      if(node.t === "var") return { k: "lit", name: node.name, neg: false };
+      if(node.t === "not" && node.a.t === "var") return { k: "lit", name: node.a.name, neg: true };
+      const core = node.t === "not" ? node.a : node;
+      return addGate(core.t, node.t === "not", core.args.map(refOrig));
+    }
+    root = refOrig(workAst);
+  }else if(gateMode === "basic"){
+    function invBasic(r){
+      if(r.k === "lit") return { k: "lit", name: r.name, neg: !r.neg };
+      if(r.g.type === "not") return r.g.inputs[0];
+      return addGate("not", false, [r], true, r);
+    }
+    function refBasic(node){
+      if(node.t === "var") return { k: "lit", name: node.name, neg: false };
+      if(node.t === "not"){
+        const a = node.a;
+        if(a.t === "var") return { k: "lit", name: a.name, neg: true };
+        if(a.t === "xor"){
+          const x = refBasic(a.args[0]), y = refBasic(a.args[1]);
+          return addGate("or", false, [
+            addGate("and", false, [x, y]),
+            addGate("and", false, [invBasic(x), invBasic(y)])
+          ]);
+        }
+        return invBasic(refBasic(a));
+      }
+      if(node.t === "and" || node.t === "or"){
+        return addGate(node.t, false, node.args.map(refBasic));
+      }
+      const x = refBasic(node.args[0]), y = refBasic(node.args[1]);
+      return addGate("or", false, [
+        addGate("and", false, [x, invBasic(y)]),
+        addGate("and", false, [invBasic(x), y])
+      ]);
+    }
+    root = refBasic(workAst);
+  }else if(gateMode === "nand"){
+    const varInvs = {};
+    const nandG = (ins, isInv, invSrc) => addGate("and", true, ins, isInv, invSrc);
+    function invNand(r){
+      if(r.k === "gate" && r.g.isInv) return r.g.invSrc;
+      if(r.k === "lit" && !r.neg){
+        if(!varInvs[r.name]) varInvs[r.name] = nandG([r, r], true, r);
+        return varInvs[r.name];
+      }
+      return nandG([r, r], true, r);
+    }
+    function refNand(node){
+      if(node.t === "var") return { k: "lit", name: node.name, neg: false };
+      if(node.t === "not"){
+        const a = node.a;
+        if(a.t === "and") return nandG(a.args.map(refNand));
+        return invNand(refNand(a));
+      }
+      if(node.t === "and") return invNand(nandG(node.args.map(refNand)));
+      if(node.t === "or") return nandG(node.args.map(x => invNand(refNand(x))));
+      const x = refNand(node.args[0]), y = refNand(node.args[1]);
+      const t = nandG([x, y]);
+      return nandG([nandG([x, t]), nandG([t, y])]);
+    }
+    root = refNand(workAst);
+  }else{
+    const varInvs = {};
+    const norG = (ins, isInv, invSrc) => addGate("or", true, ins, isInv, invSrc);
+    function invNor(r){
+      if(r.k === "gate" && r.g.isInv) return r.g.invSrc;
+      if(r.k === "lit" && !r.neg){
+        if(!varInvs[r.name]) varInvs[r.name] = norG([r, r], true, r);
+        return varInvs[r.name];
+      }
+      return norG([r, r], true, r);
+    }
+    function refNor(node){
+      if(node.t === "var") return { k: "lit", name: node.name, neg: false };
+      if(node.t === "not"){
+        const a = node.a;
+        if(a.t === "or") return norG(a.args.map(refNor));
+        if(a.t === "xor"){
+          const x = refNor(a.args[0]), y = refNor(a.args[1]);
+          const t = norG([x, y]);
+          return norG([norG([x, t]), norG([t, y])]);
+        }
+        return invNor(refNor(a));
+      }
+      if(node.t === "or") return invNor(norG(node.args.map(refNor)));
+      if(node.t === "and") return norG(node.args.map(x => invNor(refNor(x))));
+      const x = refNor(node.args[0]), y = refNor(node.args[1]);
+      const t = norG([x, y]);
+      return invNor(norG([norG([x, t]), norG([t, y])]));
+    }
+    root = refNor(workAst);
+  }
+
+  const seen = new Set();
+  const ordered = [];
+  function dfs(r){
+    if(r.k !== "gate") return;
+    const g = r.g;
+    if(seen.has(g)) return;
+    seen.add(g);
+    g.inputs.forEach(dfs);
+    ordered.push(g);
+  }
+  dfs(root);
+
+  const labelCache = new Map();
+  function refExpr(r){
+    if(r.k === "lit") return r.neg ? r.name + "'" : r.name;
+    return labelCache.get(r.g);
+  }
+  const wrapTerm = s => (s.length === 1 || (s.length === 2 && s[1] === "'")) ? s : "(" + s + ")";
+
+  ordered.forEach((g, idx) => {
+    g.id = idx;
+    let lvl = 1;
+    g.inputs.forEach(inp => { if(inp.k === "gate") lvl = Math.max(lvl, inp.g.level + 1); });
+    g.level = lvl;
+    const ins = g.inputs.map(refExpr);
+    let exprStr;
+    if(g.type === "not"){
+      exprStr = ins[0].length === 1 ? ins[0] + "'" : "(" + ins[0] + ")'";
+    }else if(g.type === "and"){
+      const inner = ins.map(wrapTerm).join("·");
+      exprStr = g.neg ? "(" + inner + ")'" : inner;
+    }else if(g.type === "or"){
+      const inner = ins.join(" + ");
+      exprStr = g.neg ? "(" + inner + ")'" : inner;
+    }else{
+      const inner = ins.map(wrapTerm).join(" ⊕ ");
+      exprStr = g.neg ? "(" + inner + ")'" : inner;
+    }
+    g.labelExpr = exprStr;
+    labelCache.set(g, exprStr);
+  });
+
+  const implExpr = root.k === "lit" ? (root.neg ? root.name + "'" : root.name) : root.g.labelExpr;
+  return { gates: ordered, root, implExpr };
+}
+
+function evalNetValues(net, env){
+  const gvals = new Array(net.gates.length);
+  const readR = r => {
+    if(r.k === "lit"){
+      const v = env[r.name] ? 1 : 0;
+      return r.neg ? (1 - v) : v;
+    }
+    return gvals[r.g.id];
+  };
+  for(let i = 0; i < net.gates.length; i++){
+    const g = net.gates[i];
+    const ins = g.inputs.map(readR);
+    let v;
+    if(g.type === "not") v = ins[0] ? 0 : 1;
+    else if(g.type === "and") v = ins.every(x => x === 1) ? 1 : 0;
+    else if(g.type === "or") v = ins.some(x => x === 1) ? 1 : 0;
+    else v = ins.reduce((a, b) => a ^ b, 0);
+    if(g.neg) v = v ? 0 : 1;
+    gvals[i] = v;
+  }
+  return { gvals, out: readR(net.root) };
 }
 
 function simplify(n,minterms){
@@ -1368,9 +1637,12 @@ function posTermStr(imp,vars){
   return parts.length>1?"("+parts.join(" + ")+")":parts[0];
 }
 
-function analyze(raw){
+function analyze(raw, gateMode, arityMode){
   if(!raw||!raw.trim())throw new ParseError("empty");
-  const h=splitHeader(raw);
+  const dir = extractUsingDirective(raw);
+  const effGateMode = dir.gateMode || gateMode || "orig";
+  const effArityMode = dir.arityMode || arityMode || "multi";
+  const h=splitHeader(dir.clean);
   if(!h.rhs.trim())throw new ParseError("emptyRhs");
   const ast=parseTokens(tokenize(h.rhs));
   const usedSet=collectVars(ast,new Set());
@@ -1379,13 +1651,14 @@ function analyze(raw){
   [...usedSet].sort().forEach(v=>{if(!vars.includes(v))vars.push(v);});
   if(vars.length>6)throw new ParseError("tooMany", vars.length);
   const usedVars=vars.filter(v=>usedSet.has(v));
-  const net=buildNet(ast);
+  const net=synthesizeNet(ast, effGateMode, effArityMode);
   const midGates=net.root.k==="gate"?net.gates.filter(g=>g!==net.root.g):[];
   const n=vars.length,N=1<<n,rows=[];
   for(let r=0;r<N;r++){
     const env={};
     vars.forEach((v,i)=>{env[v]=(r>>(n-1-i))&1;});
-    rows.push({r,bits:vars.map(v=>env[v]),mids:midGates.map(g=>ev(g.expr,env)),out:ev(ast,env)});
+    const evRes = evalNetValues(net, env);
+    rows.push({r,bits:vars.map(v=>env[v]),mids:midGates.map(g=>evRes.gvals[g.id]),out:evRes.out});
   }
   const minterms=rows.filter(x=>x.out).map(x=>x.r);
   const maxterms=rows.filter(x=>!x.out).map(x=>x.r);
@@ -1415,7 +1688,10 @@ function analyze(raw){
   const noteComp=r=>{if(r.k==="lit"&&r.neg)comps.add(r.name);};
   net.gates.forEach(g=>g.inputs.forEach(noteComp));noteComp(net.root);
   return{
-    name:h.name,ast,eqStr:h.name+" = "+toStr(ast),vars,usedVars,net,midGates,rows,
+    name:h.name,ast,eqStr:h.name+" = "+toStr(ast),implStr:h.name+" = "+net.implExpr,
+    gateMode:effGateMode,arityMode:effArityMode,
+    dirGateMode:dir.gateMode,dirArityMode:dir.arityMode,
+    vars,usedVars,net,midGates,rows,
     minterms,maxterms,canon,simpKind:simp.kind,simpStr,simpLoad,
     posKind,posStr,posLoad,inverters:comps.size
   };
@@ -1424,19 +1700,24 @@ function analyze(raw){
 function signals(m,env){
   const s={};
   m.usedVars.forEach(v=>{s["v:"+v]=env[v]?1:0;s["v:"+v+"'"]=env[v]?0:1;});
-  m.net.gates.forEach(g=>{s["g:"+g.id]=ev(g.expr,env);});
+  const evRes = evalNetValues(m.net, env);
+  m.net.gates.forEach(g=>{s["g:"+g.id]=evRes.gvals[g.id];});
   return s;
 }
 
 function assignRows(net){
   let c=0;
+  const placed = new Set();
   function place(g){
+    if(placed.has(g.id)) return;
+    placed.add(g.id);
     const k=g.inputs.length,m=Math.ceil(k/2);
     g.inputs.forEach((r,i)=>{if(i<m&&r.k==="gate")place(r.g);});
     g.row=c++;
     g.inputs.forEach((r,i)=>{if(i>=m&&r.k==="gate")place(r.g);});
   }
   if(net.root.k==="gate")place(net.root.g);
+  net.gates.forEach(g=>{if(!placed.has(g.id))g.row=c++;});
 }
 
 function renderCircuit(m){
@@ -1458,13 +1739,13 @@ function renderCircuit(m){
 
   let rowTop=TOP;
   gates.slice().sort((a,b)=>a.row-b.row).forEach(g=>{
-    g.H=(g.inputs.length-1)*S+28;
+    g.H=Math.max(28,(g.inputs.length-1)*S+28);
     const rh=g.H+GAP;
     g.cy=rowTop+rh/2;
     rowTop+=rh;
   });
   const maxK=gates.reduce((a,g)=>Math.max(a,g.inputs.length),2);
-  const colW=W+60+8*maxK,gx0=busEnd+46;
+  const colW=W+64+8*maxK,gx0=busEnd+46;
   gates.forEach(g=>{g.x=gx0+(g.level-1)*colW;});
 
   const parts={wires:[],bodies:[],dots:[],texts:[]};
@@ -1473,12 +1754,18 @@ function renderCircuit(m){
   const wire=(nt,pts)=>parts.wires.push('<polyline class="net" data-net="'+nt+'" points="'+pts2(pts)+'"/>');
   const dot=(nt,x,y)=>parts.dots.push('<circle class="dot" data-net="'+nt+'" cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="3.4"/>');
   const litNet=r=>"v:"+r.name+(r.neg?"'":"");
+  const gateTip=g=>g.x+W+(g.type==="not"?0:(g.neg?8:0));
 
   function pinX(g,dy){
-    if(g.type==="and")return g.x;
+    if(g.type==="and"||g.type==="not")return g.x;
     const u=dy/(g.H/2),off=0.13*W*(1-u*u);
     return g.type==="or"?g.x+off:g.x-8+off;
   }
+
+  const fanout = {};
+  gates.forEach(g=>g.inputs.forEach(r=>{if(r.k==="gate")fanout[r.g.id]=(fanout[r.g.id]||0)+1;}));
+  if(net.root.k==="gate") fanout[net.root.g.id]=(fanout[net.root.g.id]||0)+1;
+  const fanDotDone = new Set();
 
   gates.forEach(g=>{
     const k=g.inputs.length,half=Math.ceil(k/2);
@@ -1490,17 +1777,21 @@ function renderCircuit(m){
         dot(litNet(r),bxx,py);
         if(r.neg)b.maxYc=Math.max(b.maxYc,py);else b.maxY=Math.max(b.maxY,py);
       }else{
-        const c=r.g,cx=c.x+W+(c.neg?8:0);
+        const c=r.g,cx=gateTip(c);
         const off=i<half?i:(k-1-i);
         const chx=g.x-14-8*off;
         wire("g:"+c.id,[[cx,c.cy],[chx,c.cy],[chx,py],[px,py]]);
+        if(fanout[c.id]>1 && !fanDotDone.has(c.id)){
+          fanDotDone.add(c.id);
+          dot("g:"+c.id,cx+6,c.cy);
+        }
       }
     });
   });
 
   let outY,ox,outNet,height;
   if(net.root.k==="gate"){
-    const rg=net.root.g,tip=rg.x+W+(rg.neg?8:0);
+    const rg=net.root.g,tip=gateTip(rg);
     outY=rg.cy;outNet="g:"+rg.id;ox=tip+34;
     wire(outNet,[[tip,outY],[ox,outY]]);
     height=rowTop+BOT;
@@ -1531,6 +1822,12 @@ function renderCircuit(m){
 
   gates.forEach(g=>{
     const x=g.x,cy=g.cy,H=g.H,h=H/2,top=cy-h,bot=cy+h,nt="g:"+g.id;
+    if(g.type==="not"){
+      parts.bodies.push('<polygon class="gate-body" data-net="'+nt+'" points="'+x+','+top+' '+x+','+bot+' '+(x+W-8)+','+cy+'"/>');
+      parts.bodies.push('<circle class="gate-body" data-net="'+nt+'" cx="'+(x+W-4)+'" cy="'+cy+'" r="4"/>');
+      parts.texts.push('<text class="gtag" x="'+(x+W/2-4)+'" y="'+(bot+12)+'">NOT</text>');
+      return;
+    }
     let d;
     if(g.type==="and"){
       const rx=Math.min(h,W/2);
@@ -1591,7 +1888,7 @@ function renderKMap(m){
     forms:$("forms"),dlSvg:$("dlSvg"),dlPng:$("dlPng"),resetBtn:$("resetBtn"),kmapBox:$("kmapBox"),
     kmapHint:$("kmapHint"),themeBtn:$("themeBtn"),themeIcon:$("themeIcon")
   };
-  let model=null,state={},timer=null,natW=0,lastErr=null;
+  let model=null,state={},timer=null,natW=0,lastErr=null,gateMode="orig",arityMode="multi";
 
   function setTheme(mode){
     document.documentElement.setAttribute("data-theme", mode);
@@ -1636,6 +1933,15 @@ function renderKMap(m){
     $("tTabEq").textContent = t.tabEq;
     $("tTabSb").textContent = t.tabSb;
     $("openInSbBtn").textContent = t.openInSb;
+    $("tUsingLbl").textContent = t.usingLbl;
+    $("tGmOrig").textContent = t.gmOrig;
+    $("tGmBasic").textContent = t.gmBasic;
+    $("tGmNand").textContent = t.gmNand;
+    $("tGmNor").textContent = t.gmNor;
+    $("tArityLbl").textContent = t.arityLbl;
+    $("tArMulti").textContent = t.arMulti;
+    $("tArTwo").textContent = t.arTwo;
+    $("gmodeCopy").textContent = t.copy;
     if(typeof SandboxApp !== "undefined" && SandboxApp.applyLang) SandboxApp.applyLang();
 
     document.querySelectorAll(".lang-btn").forEach(b => {
@@ -1667,18 +1973,31 @@ function renderKMap(m){
   function showMsg(t){el.msg.textContent=t;el.msg.hidden=false;}
   function hideMsg(){el.msg.hidden=true;el.msg.textContent="";lastErr=null;}
 
-  function update(){
+  function syncGateModeButtons(){
+    document.querySelectorAll("[data-gmode]").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.gmode === gateMode ? "true" : "false");
+    });
+    document.querySelectorAll("[data-arity]").forEach(b => {
+      b.setAttribute("aria-pressed", b.dataset.arity === arityMode ? "true" : "false");
+    });
+  }
+
+  function update(overrideState){
     clearTimeout(timer);
     let m;
-    try{m=analyze(el.eq.value);}
+    try{m=analyze(el.eq.value, gateMode, arityMode);}
     catch(e){
       if(e instanceof ParseError){lastErr=e;showMsg(e.localized());el.result.classList.add("stale");return;}
       throw e;
     }
+    if(m.dirGateMode) gateMode = m.dirGateMode;
+    if(m.dirArityMode) arityMode = m.dirArityMode;
+    syncGateModeButtons();
     hideMsg();
     el.result.classList.remove("stale");
     model=m;
-    const old=state;state={};
+    const old = overrideState || state;
+    state={};
     m.vars.forEach(v=>{state[v]=old[v]?1:0;});
     renderAll();
   }
@@ -1689,13 +2008,24 @@ function renderKMap(m){
       '<button type="button" class="tog" data-var="'+v+'" aria-pressed="false"><span class="tn">'+v+'</span><span class="tv">0</span></button>'
     ).join("");
     el.eqcap.innerHTML='<code dir="ltr">'+esc(m.eqStr)+'</code>';
+    const gmBanner = $("gmodeBanner");
+    if(m.gateMode !== "orig" || m.arityMode === "two"){
+      const modeNames = { orig: t.gmOrig, basic: t.gmBasic, nand: t.gmNand, nor: t.gmNor };
+      const arName = m.arityMode === "two" ? t.arTwo : t.arMulti;
+      $("gmodePill").textContent = modeNames[m.gateMode] + " · " + arName;
+      $("gmodeExpr").textContent = m.implStr;
+      $("gmodeCopy").setAttribute("data-copy", m.implStr);
+      gmBanner.hidden = false;
+    }else{
+      gmBanner.hidden = true;
+    }
     const drawn=renderCircuit(m);
     el.canvas.innerHTML=drawn.svg;
     natW=drawn.width;
     fit();
     el.counts.textContent=t.gatesCount(m.net.gates.length, m.inverters);
 
-    const midHead=m.midGates.map(g=>'<th class="mid" dir="ltr">'+esc(toStr(g.expr))+'</th>').join("");
+    const midHead=m.midGates.map(g=>'<th class="mid" dir="ltr">'+esc(g.labelExpr||"")+'</th>').join("");
     let html='<thead><tr><th class="idx">m</th>'+m.vars.map(v=>'<th>'+v+'</th>').join("")+midHead+'<th class="out">'+esc(m.name)+'</th></tr></thead><tbody>';
     m.rows.forEach(r=>{
       html+='<tr data-r="'+r.r+'"><td class="idx"><button type="button" class="idxbtn">'+r.r+'</button></td>'+
@@ -1867,6 +2197,31 @@ function renderKMap(m){
     const td=e.target.closest("td[data-r]");
     if(!td||!model)return;
     setRowState(+td.dataset.r);
+  });
+  $("gmodeCopy").addEventListener("click", e => {
+    const cp = e.currentTarget;
+    if(navigator.clipboard){
+      navigator.clipboard.writeText(cp.dataset.copy || "").then(()=>{
+        const orig = cp.textContent; cp.textContent = T().copied;
+        setTimeout(()=>{ cp.textContent = orig; }, 1400);
+      }).catch(()=>{});
+    }
+  });
+  document.querySelectorAll("[data-gmode]").forEach(b => {
+    b.addEventListener("click", () => {
+      gateMode = b.dataset.gmode;
+      el.eq.value = extractUsingDirective(el.eq.value).clean;
+      syncGateModeButtons();
+      update();
+    });
+  });
+  document.querySelectorAll("[data-arity]").forEach(b => {
+    b.addEventListener("click", () => {
+      arityMode = b.dataset.arity;
+      el.eq.value = extractUsingDirective(el.eq.value).clean;
+      syncGateModeButtons();
+      update();
+    });
   });
   el.forms.addEventListener("click",e=>{
     if(e.target.id==="useSimp"&&model&&model.simpLoad){el.eq.value=model.simpLoad;update();return;}
@@ -2848,20 +3203,37 @@ const SandboxApp = (function(){
     return outPins.map(p => `${p.label || p.id}=${n.outs[p.id] ? 1 : 0}`).join(" · ");
   }
 
-  // Extract Combinational Boolean Equation with Constant Folding & Unique Switch Variable Mapping
+  // Extract Combinational Boolean Equation (supports ALL gates + HA/FA/MUX2/MUX4/DEC24/HEX_IN + auto sink gate!)
   function extractEquation(){
     const s = T().sb;
     const map = new Map(nodes.map(n => [n.id, n]));
-    let target = nodes.find(n => n.id === selectedId && (n.type === "DISP" || n.type === "LED"));
-    if(!target) target = nodes.find(n => (n.type === "DISP" || n.type === "LED") && n.inConn && n.inConn.in0);
+    const EXTRACTABLE = new Set(["SW","HIGH","LOW","HEX_IN","AND","OR","NOT","NAND","NOR","XOR","XNOR","BUF","DISP","LED","HA","FA","MUX2","MUX4","DEC24"]);
+    const GATE_LIKE = new Set(["AND","OR","NOT","NAND","NOR","XOR","XNOR","BUF"]);
+
+    let target = null, targetPin = null;
+    const sel = nodes.find(n => n.id === selectedId);
+    if(sel && (sel.type === "DISP" || sel.type === "LED") && sel.inConn && sel.inConn.in0){
+      target = sel; targetPin = "in0";
+    }else if(sel && GATE_LIKE.has(sel.type)){
+      target = sel; targetPin = "out";
+    }else{
+      const disp = nodes.find(n => (n.type === "DISP" || n.type === "LED") && n.inConn && n.inConn.in0);
+      if(disp){ target = disp; targetPin = "in0"; }
+      else{
+        const hasOutWire = new Set(wires.map(w => w.from));
+        const sinks = nodes.filter(n => GATE_LIKE.has(n.type) && !hasOutWire.has(n.id));
+        const gTarget = sinks[0] || nodes.slice().reverse().find(n => GATE_LIKE.has(n.type));
+        if(gTarget){ target = gTarget; targetPin = "out"; }
+      }
+    }
     if(!target){ setStatus(s.errNoOut, "err"); return; }
 
-    // Map every distinct SW node to a guaranteed unique A-Z letter
-    const swVarMap = new Map();
+    const inputVarMap = new Map();
     const usedLetters = new Set();
-    const getSwVar = swNode => {
-      if(swVarMap.has(swNode.id)) return swVarMap.get(swNode.id);
-      const clean = (swNode.label || "").replace(/[^A-Za-z]/g, "").toUpperCase();
+    const varsState = {};
+    const allocVar = (key, prefLabel, liveVal) => {
+      if(inputVarMap.has(key)) return inputVarMap.get(key);
+      const clean = (prefLabel || "").replace(/[^A-Za-z]/g, "").toUpperCase();
       let ch = clean ? clean[0] : "";
       if(!ch || usedLetters.has(ch)){
         for(let c = 65; c <= 90; c++){
@@ -2870,86 +3242,125 @@ const SandboxApp = (function(){
         }
       }
       usedLetters.add(ch);
-      swVarMap.set(swNode.id, ch);
+      inputVarMap.set(key, ch);
+      varsState[ch] = liveVal ? 1 : 0;
       return ch;
     };
 
     const visiting = new Set();
     const wrap = a => (a.length === 1 || (a.length === 2 && a[1] === "'")) ? a : "(" + a + ")";
-    const negateExpr = obj => {
-      if(obj.k === "const") return { k: "const", v: obj.v ? 0 : 1 };
+    const mkConst = v => ({ k: "const", v: v ? 1 : 0 });
+    const mkExpr = e => ({ k: "expr", e });
+    const negObj = obj => {
+      if(obj.k === "const") return mkConst(!obj.v);
       const e = obj.e;
-      return { k: "expr", e: e.length === 1 ? e + "'" : "(" + e + ")'" };
+      return mkExpr(e.length === 1 ? e + "'" : "(" + e + ")'");
+    };
+    const andObjs = arr => {
+      if(arr.some(a => a.k === "const" && a.v === 0)) return mkConst(0);
+      const ex = arr.filter(a => a.k === "expr").map(a => a.e);
+      if(!ex.length) return mkConst(1);
+      return mkExpr(ex.length === 1 ? ex[0] : ex.map(wrap).join(" · "));
+    };
+    const orObjs = arr => {
+      if(arr.some(a => a.k === "const" && a.v === 1)) return mkConst(1);
+      const ex = arr.filter(a => a.k === "expr").map(a => a.e);
+      if(!ex.length) return mkConst(0);
+      return mkExpr(ex.length === 1 ? ex[0] : ex.map(wrap).join(" + "));
+    };
+    const xorObjs = arr => {
+      let ones = 0; const ex = [];
+      for(const a of arr){
+        if(a.k === "const") ones ^= a.v;
+        else ex.push(a.e);
+      }
+      if(!ex.length) return mkConst(ones);
+      const base = mkExpr(ex.length === 1 ? ex[0] : ex.map(wrap).join(" ⊕ "));
+      return ones ? negObj(base) : base;
     };
 
-    function tracePin(nodeId){
+    function traceInput(n, pid, optionalZero){
+      const c = n.inConn && n.inConn[pid];
+      if(!c){
+        if(optionalZero) return mkConst(0);
+        const err = new Error("unconn");
+        err.nodeId = n.id; err.gateName = n.label || n.type;
+        throw err;
+      }
+      return tracePin(c.from, c.fromPin);
+    }
+
+    function tracePin(nodeId, pinId){
       const n = map.get(nodeId);
       if(!n) throw new Error("unconn");
-      if(visiting.has(nodeId)) throw new Error("cycle");
-      if(!COMBINATIONAL_TYPES.has(n.type)) throw new Error("seq");
+      const vKey = nodeId + ":" + pinId;
+      if(visiting.has(vKey)) throw new Error("cycle");
+      if(!EXTRACTABLE.has(n.type)) throw new Error("seq");
 
-      if(n.type === "SW") return { k: "expr", e: getSwVar(n) };
-      if(n.type === "HIGH") return { k: "const", v: 1 };
-      if(n.type === "LOW") return { k: "const", v: 0 };
+      if(n.type === "SW") return mkExpr(allocVar(n.id, n.label, n.val));
+      if(n.type === "HIGH") return mkConst(1);
+      if(n.type === "LOW") return mkConst(0);
+      if(n.type === "HEX_IN"){
+        const bitIdx = { b3:3, b2:2, b1:1, b0:0 }[pinId] || 0;
+        const pref = ["D","C","B","A"][bitIdx];
+        const live = ((n.val & 15) >> bitIdx) & 1;
+        return mkExpr(allocVar(n.id + ":" + pinId, pref, live));
+      }
 
-      visiting.add(nodeId);
+      visiting.add(vKey);
       let res;
       if(n.type === "DISP" || n.type === "LED" || n.type === "BUF"){
-        const c = n.inConn.in0;
-        if(!c) throw new Error("unconn");
-        res = tracePin(c.from);
+        res = traceInput(n, "in0", false);
       }else if(n.type === "NOT"){
-        const c = n.inConn.in0;
-        if(!c) throw new Error("unconn");
-        res = negateExpr(tracePin(c.from));
+        res = negObj(traceInput(n, "in0", false));
       }else if(MULTI_IN_GATES.has(n.type)){
         const pc = n.inCount || 2;
         const args = [];
-        for(let i = 0; i < pc; i++){
-          const c = n.inConn["in" + i];
-          if(!c) throw new Error("unconn");
-          args.push(tracePin(c.from));
-        }
+        for(let i = 0; i < pc; i++) args.push(traceInput(n, "in" + i, false));
         const t = n.type;
-        if(t === "AND" || t === "NAND"){
-          if(args.some(a => a.k === "const" && a.v === 0)) res = { k: "const", v: 0 };
-          else{
-            const vars = args.filter(a => a.k === "expr").map(a => a.e);
-            if(!vars.length) res = { k: "const", v: 1 };
-            else res = { k: "expr", e: vars.length === 1 ? vars[0] : vars.map(wrap).join(" · ") };
-          }
-          if(t === "NAND") res = negateExpr(res);
-        }else if(t === "OR" || t === "NOR"){
-          if(args.some(a => a.k === "const" && a.v === 1)) res = { k: "const", v: 1 };
-          else{
-            const vars = args.filter(a => a.k === "expr").map(a => a.e);
-            if(!vars.length) res = { k: "const", v: 0 };
-            else res = { k: "expr", e: vars.length === 1 ? vars[0] : vars.map(wrap).join(" + ") };
-          }
-          if(t === "NOR") res = negateExpr(res);
-        }else if(t === "XOR" || t === "XNOR"){
-          let ones = 0;
-          const vars = [];
-          for(const a of args){
-            if(a.k === "const") ones ^= a.v;
-            else vars.push(a.e);
-          }
-          if(!vars.length){
-            res = { k: "const", v: ones };
-          }else{
-            res = { k: "expr", e: vars.length === 1 ? vars[0] : vars.map(wrap).join(" ⊕ ") };
-            if(ones) res = negateExpr(res);
-          }
-          if(t === "XNOR") res = negateExpr(res);
+        if(t === "AND") res = andObjs(args);
+        else if(t === "NAND") res = negObj(andObjs(args));
+        else if(t === "OR") res = orObjs(args);
+        else if(t === "NOR") res = negObj(orObjs(args));
+        else if(t === "XOR") res = xorObjs(args);
+        else if(t === "XNOR") res = negObj(xorObjs(args));
+      }else if(n.type === "HA"){
+        const a = traceInput(n, "A", true), b = traceInput(n, "B", true);
+        res = pinId === "C" ? andObjs([a, b]) : xorObjs([a, b]);
+      }else if(n.type === "FA"){
+        const a = traceInput(n, "A", true), b = traceInput(n, "B", true), ci = traceInput(n, "Cin", true);
+        if(pinId === "Cout"){
+          res = orObjs([andObjs([a, b]), andObjs([ci, xorObjs([a, b])])]);
+        }else{
+          res = xorObjs([xorObjs([a, b]), ci]);
         }
+      }else if(n.type === "MUX2"){
+        const d0 = traceInput(n, "D0", true), d1 = traceInput(n, "D1", true), selPin = traceInput(n, "S", true);
+        res = orObjs([andObjs([negObj(selPin), d0]), andObjs([selPin, d1])]);
+      }else if(n.type === "MUX4"){
+        const d0 = traceInput(n, "D0", true), d1 = traceInput(n, "D1", true);
+        const d2 = traceInput(n, "D2", true), d3 = traceInput(n, "D3", true);
+        const s1 = traceInput(n, "S1", true), s0 = traceInput(n, "S0", true);
+        res = orObjs([
+          andObjs([negObj(s1), negObj(s0), d0]),
+          andObjs([negObj(s1), s0, d1]),
+          andObjs([s1, negObj(s0), d2]),
+          andObjs([s1, s0, d3])
+        ]);
+      }else if(n.type === "DEC24"){
+        const a1 = traceInput(n, "A1", true), a0 = traceInput(n, "A0", true);
+        if(pinId === "Y0") res = andObjs([negObj(a1), negObj(a0)]);
+        else if(pinId === "Y1") res = andObjs([negObj(a1), a0]);
+        else if(pinId === "Y2") res = andObjs([a1, negObj(a0)]);
+        else res = andObjs([a1, a0]);
       }
-      visiting.delete(nodeId);
+      visiting.delete(vKey);
       return res;
     }
 
     try{
-      const result = tracePin(target.id);
-      const swList = [...swVarMap.values()];
+      const result = tracePin(target.id, targetPin);
+      const swList = [...inputVarMap.values()];
       if(swList.length > 6){ setStatus(s.errTooManyVars(swList.length), "err"); return; }
       let exprStr;
       if(result.k === "const"){
@@ -2964,16 +3375,24 @@ const SandboxApp = (function(){
       const decl = swList.length ? `(${swList.join(",")})` : "";
       const fullEq = `${safeFn}${decl} = ${exprStr}`;
       setStatus(s.extractedOk(fullEq), "probe");
-      if(onExtractCallback) onExtractCallback(fullEq);
+      if(onExtractCallback) onExtractCallback({ eq: fullEq, varsState });
     }catch(e){
       if(e.message === "cycle") setStatus(s.errCycle, "err");
       else if(e.message === "seq") setStatus(s.errSeq, "err");
-      else setStatus(s.errUnconn, "err");
+      else{
+        if(e.nodeId){
+          selectedId = e.nodeId; selectedWireId = null;
+          updateInspector(); render();
+          setStatus(T().sbErrUnconnGate(e.gateName), "err");
+        }else{
+          setStatus(s.errUnconn, "err");
+        }
+      }
     }
   }
 
-  // Import parsed Equation Solver model -> Sandbox (Cascades >4-input gates cleanly with zero dropped pins!)
-  function loadFromEquationModel(m){
+  // Import parsed/synthesized Equation Solver model -> Sandbox (pure NAND/NOR preserved even for >4 inputs!)
+  function loadFromEquationModel(m, curState){
     if(!m) return;
     pushUndo();
     if(running) toggleRun();
@@ -2989,7 +3408,7 @@ const SandboxApp = (function(){
 
     let y = 48;
     m.usedVars.forEach(v => {
-      const sw = createNode("SW", 48, y, { label: v, val: 0 });
+      const sw = createNode("SW", 48, y, { label: v, val: (curState && curState[v]) ? 1 : 0 });
       varNodes[v] = sw;
       if(needInv.has(v)){
         const inv = createNode("NOT", 160, y + 4, { label: "" });
@@ -3000,6 +3419,9 @@ const SandboxApp = (function(){
     });
 
     const baseX = needInv.size ? 288 : 192;
+    const maxArity = m.arityMode === "two" ? 2 : 4;
+    const pureNand = m.gateMode === "nand";
+    const pureNor = m.gateMode === "nor";
     const colY = {};
     const allocPos = col => {
       const cy = colY[col] || 48;
@@ -3007,22 +3429,47 @@ const SandboxApp = (function(){
       return { x: baseX + col * 144, y: cy };
     };
 
-    // Recursively build a balanced tree of 2..4 input gates for arbitrary arity!
     function buildGateTree(baseType, isNeg, srcNodes, startCol){
-      const posType = baseType.toUpperCase(); // AND | OR | XOR
+      if(baseType === "not"){
+        const pos = allocPos(startCol);
+        const gn = createNode("NOT", pos.x, pos.y, { label: "" });
+        addWire(srcNodes[0].id, "out", gn.id, "in0");
+        return { node: gn, col: startCol };
+      }
+      const posType = baseType.toUpperCase();
       const rootType = isNeg ? ({ and:"NAND", or:"NOR", xor:"XNOR" }[baseType]) : posType;
-      if(srcNodes.length <= 4){
+      if(srcNodes.length <= maxArity){
         const pos = allocPos(startCol);
         const gn = createNode(rootType, pos.x, pos.y, { label: "", inCount: Math.max(2, srcNodes.length) });
         srcNodes.forEach((sn, i) => addWire(sn.id, "out", gn.id, "in" + i));
         return { node: gn, col: startCol };
       }
-      // Split into chunks of <=4 using non-inverted baseType, then combine
       const chunks = [];
-      for(let i = 0; i < srcNodes.length; i += 4){
-        const slice = srcNodes.slice(i, i + 4);
+      let maxUsedCol = startCol;
+      for(let i = 0; i < srcNodes.length; i += maxArity){
+        const slice = srcNodes.slice(i, i + maxArity);
         if(slice.length === 1){
           chunks.push({ node: slice[0], col: startCol - 1 });
+        }else if(pureNand && baseType === "and"){
+          const p1 = allocPos(startCol);
+          const g1 = createNode("NAND", p1.x, p1.y, { label: "", inCount: slice.length });
+          slice.forEach((sn, idx) => addWire(sn.id, "out", g1.id, "in" + idx));
+          const p2 = allocPos(startCol + 1);
+          const g2 = createNode("NAND", p2.x, p2.y, { label: "", inCount: 2 });
+          addWire(g1.id, "out", g2.id, "in0");
+          addWire(g1.id, "out", g2.id, "in1");
+          chunks.push({ node: g2, col: startCol + 1 });
+          maxUsedCol = Math.max(maxUsedCol, startCol + 1);
+        }else if(pureNor && baseType === "or"){
+          const p1 = allocPos(startCol);
+          const g1 = createNode("NOR", p1.x, p1.y, { label: "", inCount: slice.length });
+          slice.forEach((sn, idx) => addWire(sn.id, "out", g1.id, "in" + idx));
+          const p2 = allocPos(startCol + 1);
+          const g2 = createNode("NOR", p2.x, p2.y, { label: "", inCount: 2 });
+          addWire(g1.id, "out", g2.id, "in0");
+          addWire(g1.id, "out", g2.id, "in1");
+          chunks.push({ node: g2, col: startCol + 1 });
+          maxUsedCol = Math.max(maxUsedCol, startCol + 1);
         }else{
           const pos = allocPos(startCol);
           const gn = createNode(posType, pos.x, pos.y, { label: "", inCount: slice.length });
@@ -3030,7 +3477,7 @@ const SandboxApp = (function(){
           chunks.push({ node: gn, col: startCol });
         }
       }
-      return buildGateTree(baseType, isNeg, chunks.map(c => c.node), startCol + 1);
+      return buildGateTree(baseType, isNeg, chunks.map(c => c.node), maxUsedCol + 1);
     }
 
     const builtMap = new Map();
@@ -3613,14 +4060,20 @@ const SandboxApp = (function(){
   tabSb.addEventListener("click", () => switchTab("sb"));
   $("openInSbBtn").addEventListener("click", () => {
     if(!model) return;
-    SandboxApp.loadFromEquationModel(model);
     switchTab("sb");
+    SandboxApp.loadFromEquationModel(model, state);
   });
 
-  SandboxApp.init(extractedEq => {
-    el.eq.value = extractedEq;
-    update();
+  SandboxApp.init(payload => {
+    const extractedEq = typeof payload === "string" ? payload : payload.eq;
+    const varsState = (payload && payload.varsState) ? payload.varsState : null;
+    gateMode = "orig";
+    arityMode = "multi";
+    syncGateModeButtons();
     switchTab("eq");
+    el.eq.value = extractedEq;
+    update(varsState);
+    try{ window.scrollTo({ top: 0, behavior: "smooth" }); }catch(_){}
   });
 
   applyLang();
